@@ -1,0 +1,153 @@
+{
+  "description": "What release 0.1.0 sends and stores. Never change it: later versions must go on reading it.",
+  "toWatch": {
+    "config": "C|3|7|3,AWS,kn,,,,,TWA,;2,SOG,kn,DEPTH,m;5;6,,,,,,,,,,;4,BATTERY,%,VOLTAGE,V,AMPS,A",
+    "values": "V|7|0|14.2,38° S@38,10.9,52° S@52,5.8,12.4,KALVHOLMEN,0.8,8 min,62° S@62,128°,-18,80,SANDHAMN,16:04,10.0,4:3:512:388,1,23,35 m,4:120:646,—,86,13.1,-4.2,212,150:3/245:2/20:1,43,6,5:2/22:1",
+    "route": "R|4|0:900/120:700/300:650/512:400/700:420/1000:300",
+    "trail": "T|4|-300:500/-250:540/-200:560",
+    "glance": "S|7|SOG,5.8 kn;HDG,212°;AWA,38° S",
+    "history": "G|7|5|1|1|14.2|8.6|60|0/50//100"
+  },
+  "fromWatch": [
+    {
+      "text": "H|3|vivoactive4s|0.1.0",
+      "kind": "hello"
+    },
+    {
+      "text": "H|3|vivoactive4s",
+      "kind": "hello"
+    },
+    {
+      "text": "B",
+      "kind": "heartbeat"
+    },
+    {
+      "text": "G|7|5|1",
+      "kind": "history"
+    },
+    {
+      "text": "X",
+      "kind": "bye"
+    }
+  ],
+  "settings": {
+    "schemaVersion": 2,
+    "configId": 7,
+    "maxAgeSeconds": {
+      "default": 10,
+      "electrical": 120,
+      "tanks": 120
+    },
+    "pages": [
+      {
+        "id": "wind",
+        "name": "Wind",
+        "layout": "dial",
+        "slots": [
+          {
+            "path": "environment.wind.speedApparent",
+            "label": "AWS",
+            "unit": "kn",
+            "decimals": 1,
+            "format": "number"
+          },
+          {
+            "path": "environment.wind.angleApparent",
+            "label": "AWA",
+            "unit": "",
+            "decimals": 0,
+            "format": "angleSide"
+          },
+          {
+            "path": "environment.wind.speedTrue",
+            "label": "TWS",
+            "unit": "kn",
+            "decimals": 1,
+            "format": "number"
+          },
+          {
+            "path": "environment.wind.angleTrueWater",
+            "label": "TWA",
+            "unit": "",
+            "decimals": 0,
+            "format": "angleSide"
+          }
+        ]
+      },
+      {
+        "id": "speed-depth",
+        "name": "Speed and depth",
+        "layout": "two",
+        "slots": [
+          {
+            "path": "navigation.speedOverGround",
+            "label": "SOG",
+            "unit": "kn",
+            "decimals": 1,
+            "format": "number"
+          },
+          {
+            "path": "environment.depth.belowTransducer",
+            "label": "DEPTH",
+            "unit": "m",
+            "decimals": 1,
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "course",
+        "name": "Course",
+        "layout": "course",
+        "slots": []
+      },
+      {
+        "id": "anchor",
+        "name": "Anchor",
+        "layout": "anchor",
+        "slots": []
+      },
+      {
+        "id": "battery",
+        "name": "Battery",
+        "layout": "three",
+        "slots": [
+          {
+            "path": "electrical.batteries.house.capacity.stateOfCharge",
+            "label": "BATTERY",
+            "unit": "%",
+            "decimals": 0,
+            "format": "number"
+          },
+          {
+            "path": "electrical.batteries.house.voltage",
+            "label": "VOLTAGE",
+            "unit": "V",
+            "decimals": 1,
+            "format": "number"
+          },
+          {
+            "path": "electrical.batteries.house.current",
+            "label": "AMPS",
+            "unit": "A",
+            "decimals": 1,
+            "format": "number"
+          }
+        ]
+      }
+    ],
+    "glance": [
+      {
+        "path": "navigation.speedOverGround",
+        "label": "SOG",
+        "unit": "kn",
+        "decimals": 1,
+        "format": "number"
+      }
+    ],
+    "ais": {
+      "show": "nearby",
+      "nearbyMeters": 926
+    }
+  }
+}

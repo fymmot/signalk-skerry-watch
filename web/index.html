@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skerry Watch</title>
+<meta name="description" content="Choose what the Garmin watch shows: the pages, their layout and their values.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-view="list" data-screen="connection">
+<header class="top">
+  <div class="brand">
+    <img src="icon.svg" alt="" width="44" height="44">
+    <h1>Skerry Watch</h1>
+  </div>
+  <nav class="tabs" aria-label="Main">
+    <a href="#connection" id="tab-connection"><span class="light" id="tab-light" aria-hidden="true"></span>Connection</a>
+    <a href="#pages" id="tab-pages">Pages</a>
+  </nav>
+  <p id="account" class="account"></p>
+</header>
+
+<p id="watch-live" class="sr" role="status"></p>
+
+<div id="banner" class="banner" role="status" aria-live="polite" tabindex="-1" hidden></div>
+
+<main class="layout">
+  <section class="pages" aria-labelledby="pages-title">
+    <h2 id="pages-title" tabindex="-1">Your pages</h2>
+    <ol id="page-list" class="page-list"></ol>
+    <p id="pages-empty" class="hint" hidden>No pages yet.</p>
+    <button type="button" id="add-page" class="plain">Add page</button>
+    <p id="pages-full" class="hint" hidden>8 pages is the most the watch holds.</p>
+    <h2 id="glance-title">Glance</h2>
+    <div id="glance-card"></div>
+    <h2 id="ais-title">AIS targets</h2>
+    <div id="ais-card"></div>
+  </section>
+
+  <section class="edit" id="edit" aria-labelledby="edit-title">
+    <div class="edit-head">
+      <button type="button" id="back" class="icon back" aria-label="Back to the pages">←</button>
+      <h2 id="edit-title" tabindex="-1">Edit page</h2>
+    </div>
+    <div id="editor"></div>
+  </section>
+
+  <aside class="preview" aria-label="Preview">
+    <div id="preview"></div>
+  </aside>
+</main>
+
+<main class="connection" id="watch-panel" aria-label="Connection" tabindex="-1"></main>
+
+<footer class="savebar">
+  <p id="save-status" aria-live="polite"></p>
+  <div class="row">
+    <button type="button" id="undo" class="plain" disabled>Undo</button>
+    <button type="button" id="save" class="primary">Save</button>
+  </div>
+</footer>
+
+<dialog id="choose" aria-labelledby="choose-title" aria-describedby="choose-hint">
+  <div class="dialog-body">
+    <h2 id="choose-title">Choose a value</h2>
+    <p id="choose-hint" class="hint"></p>
+    <label class="field" for="choose-search">Search
+      <input type="search" id="choose-search" autocomplete="off" spellcheck="false">
+    </label>
+    <div id="choose-list" class="choose-list"></div>
+    <div id="choose-how" class="choose-how"></div>
+    <div class="row end">
+      <button type="button" id="choose-cancel" class="plain">Cancel</button>
+      <button type="button" id="choose-use" class="primary">Use</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="login" aria-labelledby="login-title">
+  <form id="login-form" class="dialog-body">
+    <h2 id="login-title">Sign in to save</h2>
+    <p class="hint">Use an account with write access.</p>
+    <label class="field" for="login-user">User name
+      <input type="text" id="login-user" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    </label>
+    <label class="field" for="login-password">Password
+      <input type="password" id="login-password" autocomplete="current-password" required>
+    </label>
+    <p id="login-error" class="hint error" role="alert" hidden></p>
+    <div class="row end">
+      <button type="button" id="login-cancel" class="plain">Cancel</button>
+      <button type="submit" class="primary">Sign in</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

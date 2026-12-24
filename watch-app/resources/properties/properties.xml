@@ -1,0 +1,8 @@
+<properties>
+    <!-- The advertised name of the boat to connect to over Bluetooth. Empty: the first boat found. -->
+    <property id="boatName" type="string"></property>
+    <!-- Compass ring around the screen edge: 0 off, 1 north up, 2 turned by the watch's compass. -->
+    <property id="compassRing" type="number">0</property>
+    <!-- Night mode: the whole app in dim red. -->
+    <property id="nightMode" type="boolean">false</property>
+</properties>

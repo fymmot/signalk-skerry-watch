@@ -1,0 +1,22 @@
+[
+  {"description":"no zones","value":3.1,"zones":null,"expected":0},
+  {"description":"an empty list of zones","value":3.1,"zones":[],"expected":0},
+  {"description":"below an open lower end is an alarm","value":1.8,"zones":[{"upper":2,"state":"alarm"},{"lower":2,"upper":4,"state":"warn"}],"expected":2},
+  {"description":"the lower limit belongs to the zone","value":2,"zones":[{"upper":2,"state":"alarm"},{"lower":2,"upper":4,"state":"warn"}],"expected":1},
+  {"description":"the upper limit doesn't","value":4,"zones":[{"upper":2,"state":"alarm"},{"lower":2,"upper":4,"state":"warn"}],"expected":0},
+  {"description":"above an open upper end","value":0.8,"zones":[{"lower":0.75,"state":"warn"}],"expected":1},
+  {"description":"alert is a warning","value":12.3,"zones":[{"upper":12.5,"state":"alert"}],"expected":1},
+  {"description":"emergency is an alarm","value":380,"zones":[{"lower":373.15,"state":"emergency"}],"expected":2},
+  {"description":"normal is not marked","value":0.8,"zones":[{"lower":0.75,"upper":1,"state":"normal"}],"expected":0},
+  {"description":"nominal is not marked","value":0.8,"zones":[{"lower":0.75,"upper":1,"state":"nominal"}],"expected":0},
+  {"description":"a state nobody knows is not marked","value":0.8,"zones":[{"lower":0.75,"state":"purple"}],"expected":0},
+  {"description":"in a gap between two zones","value":12.52,"zones":[{"upper":12.5,"state":"alert"},{"lower":12.55,"state":"normal"}],"expected":0},
+  {"description":"where zones overlap the worst counts, though it comes last","value":-0.3,"zones":[{"upper":-0.04,"state":"alert"},{"upper":-0.1,"state":"warn"},{"upper":-0.25,"state":"alarm"}],"expected":2},
+  {"description":"where zones overlap the worst counts, though it comes first","value":-0.3,"zones":[{"upper":-0.25,"state":"alarm"},{"upper":-0.04,"state":"alert"}],"expected":2},
+  {"description":"a negative value on either side of zero","value":-0.2,"zones":[{"lower":0.05,"state":"warn"},{"upper":-0.05,"state":"warn"}],"expected":1},
+  {"description":"a limit of zero is a limit","value":-0.1,"zones":[{"lower":0,"upper":0.1,"state":"alarm"}],"expected":0},
+  {"description":"a null limit is an open end","value":5,"zones":[{"lower":4,"upper":null,"state":"warn"}],"expected":1},
+  {"description":"a zone without limits is left out","value":5,"zones":[{"state":"alarm"},{"lower":null,"upper":null,"state":"alarm"}],"expected":0},
+  {"description":"a state in capitals","value":5,"zones":[{"lower":4,"state":"ALARM"}],"expected":2},
+  {"description":"no value","value":null,"zones":[{"upper":2,"state":"alarm"}],"expected":0}
+]

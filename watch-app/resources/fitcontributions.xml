@@ -1,0 +1,20 @@
+<!-- What Garmin Connect calls the boat values in a recording, by their numbers in source/SailRecorder.mc (SailFields). -->
+<resources>
+    <fitContributions>
+        <!-- Graphs. -->
+        <fitField id="1" displayInChart="true" sortOrder="0" precision="1" chartTitle="@Strings.FitBoatSpeed" dataLabel="@Strings.FitBoatSpeed" unitLabel="@Strings.FitKnots" fillColor="#1F9E89"/>
+        <fitField id="2" displayInChart="true" sortOrder="1" precision="1" chartTitle="@Strings.FitTrueWind" dataLabel="@Strings.FitTrueWind" unitLabel="@Strings.FitKnots" fillColor="#3B82F6"/>
+        <fitField id="3" displayInChart="true" sortOrder="2" precision="1" chartTitle="@Strings.FitTrueWind" dataLabel="@Strings.FitTrueWind" unitLabel="@Strings.FitMetresPerSecond" fillColor="#3B82F6"/>
+        <fitField id="4" displayInChart="true" sortOrder="3" precision="1" chartTitle="@Strings.FitApparentWind" dataLabel="@Strings.FitApparentWind" unitLabel="@Strings.FitKnots" fillColor="#F59E0B"/>
+        <fitField id="5" displayInChart="true" sortOrder="4" precision="1" chartTitle="@Strings.FitApparentWind" dataLabel="@Strings.FitApparentWind" unitLabel="@Strings.FitMetresPerSecond" fillColor="#F59E0B"/>
+        <fitField id="6" displayInChart="true" sortOrder="5" precision="1" chartTitle="@Strings.FitDepth" dataLabel="@Strings.FitDepth" unitLabel="@Strings.FitMetres" fillColor="#0B4F8A"/>
+        <fitField id="7" displayInChart="true" sortOrder="6" precision="1" chartTitle="@Strings.FitDepth" dataLabel="@Strings.FitDepth" unitLabel="@Strings.FitFeet" fillColor="#0B4F8A"/>
+        <!-- For the whole sail. -->
+        <fitField id="12" displayInActivitySummary="true" sortOrder="7" precision="1" dataLabel="@Strings.FitAverageWind" unitLabel="@Strings.FitKnots"/>
+        <fitField id="13" displayInActivitySummary="true" sortOrder="8" precision="1" dataLabel="@Strings.FitAverageWind" unitLabel="@Strings.FitMetresPerSecond"/>
+        <fitField id="22" displayInActivitySummary="true" sortOrder="9" precision="1" dataLabel="@Strings.FitMaxWind" unitLabel="@Strings.FitKnots"/>
+        <fitField id="23" displayInActivitySummary="true" sortOrder="10" precision="1" dataLabel="@Strings.FitMaxWind" unitLabel="@Strings.FitMetresPerSecond"/>
+        <fitField id="36" displayInActivitySummary="true" sortOrder="11" precision="1" dataLabel="@Strings.FitLeastDepth" unitLabel="@Strings.FitMetres"/>
+        <fitField id="37" displayInActivitySummary="true" sortOrder="12" precision="1" dataLabel="@Strings.FitLeastDepth" unitLabel="@Strings.FitFeet"/>
+    </fitContributions>
+</resources>

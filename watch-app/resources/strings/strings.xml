@@ -1,0 +1,111 @@
+<strings>
+    <string id="AppName" scope="glance">Skerry Watch</string>
+    <!-- Sent in the hello; shown as the connected watch. Never contains "|". -->
+    <string id="DeviceModel">unknown</string>
+
+    <string id="WaitingTitle">Waiting for data</string>
+    <string id="WaitingHint">Go near your boat. Its Skerry Watch plugin must be on</string>
+    <string id="EmptyTitle">No pages</string>
+    <string id="EmptyHint">Add pages in the Skerry Watch web app in Signal K</string>
+    <string id="UpdateTitle">Update needed</string>
+    <!-- One of these, by which side is behind. -->
+    <string id="UpdateWatchHint">Update Skerry Watch on this watch</string>
+    <string id="UpdatePluginHint">Update the Skerry Watch plugin in Signal K</string>
+    <string id="UpdatePhoneHint">Update the boat app on your phone</string>
+    <string id="UnreadableTitle">Can't show this page</string>
+    <string id="UnreadableHint">Check it in the Skerry Watch web app in Signal K</string>
+    <!-- A kind of page that came after this version of the app. -->
+    <string id="NewerPageHint">Update Skerry Watch on this watch to see it</string>
+    <string id="NoData">No data</string>
+    <string id="NoBoat">No boat</string>
+    <!-- The course page. -->
+    <string id="NoCourseTitle">No course</string>
+    <string id="NoCourseHint">Set a destination on the chartplotter</string>
+    <!-- Under the time to the next point, and under the course after it. -->
+    <!-- The route map, after a tap on the course page. -->
+    <string id="NoRoute">No route</string>
+    <string id="Nm">nm</string>
+
+    <!-- The anchor page. What is wrong ("No GPS position") comes from the boat. -->
+    <string id="AnchorUpTitle">Anchor up</string>
+    <string id="AnchorUpHint">Drop it in the anchor alarm app</string>
+    <string id="Outside">OUTSIDE</string>
+    <string id="Metres">m</string>
+
+    <!-- The graph, after a tap on a value. -->
+    <string id="Loading">Loading…</string>
+    <string id="NoHistoryTitle">No history</string>
+    <string id="NoHistoryHint">for this value</string>
+    <string id="LastHour">LAST HOUR</string>
+    <string id="LastHours">LAST $1$ H</string>
+    <string id="LastMinutes">LAST $1$ MIN</string>
+
+    <!-- The "Boat" setting, in the Garmin Connect app. -->
+    <string id="BoatSettingTitle">Boat</string>
+    <string id="BoatSettingPrompt">The boat's name, as the Signal K plugin shows it. Leave empty to connect to the first boat found; its name is then saved here.</string>
+
+    <!-- The compass ring: a setting in the Garmin Connect app, and a menu on the watch (touch and hold the screen). -->
+    <string id="RingSettingTitle">Compass ring</string>
+    <string id="RingOff">Off</string>
+    <string id="RingNorthUp">North up</string>
+    <string id="RingWatchCompass">Watch compass</string>
+
+    <!-- Night mode: the whole app in dim red. A setting in the Garmin Connect app, and in the watch's menu. -->
+    <string id="NightMode">Night mode</string>
+    <string id="MenuTitle">Settings</string>
+
+    <!-- Recording a sail: in the watch's menu, and the menu that ends it. -->
+    <string id="Record">Record sail</string>
+    <string id="RecordCancel">Cancel recording</string>
+    <string id="RecordWaiting">Waiting for GPS</string>
+    <string id="RecordStop">Stop recording</string>
+    <string id="RecordSave">Save recording</string>
+    <string id="RecordUnsaved">Not saved yet</string>
+    <string id="RecordingTitle">Recording $1$</string>
+    <string id="KeepRecording">Keep recording</string>
+    <string id="Save">Save</string>
+    <string id="TryAgain">Try again</string>
+    <string id="Discard">Discard</string>
+    <string id="DiscardTitle">Discard it?</string>
+    <string id="DiscardNo">No, keep it</string>
+    <!-- At the bottom of every page: waiting for a position, and a recording the watch couldn't save. -->
+    <string id="GpsMark">GPS…</string>
+    <string id="UnsavedMark">Unsaved</string>
+    <!-- When it has ended: the summary, with the first or the third at the bottom. -->
+    <string id="SavedTitle">Saved</string>
+    <string id="LowBattery">LOW BATTERY</string>
+    <string id="NotSavedTitle">Not saved</string>
+    <string id="CantRecordTitle">Can't record</string>
+    <string id="CantRecordHint">End any other activity, then try again</string>
+    <string id="SailDistance">DISTANCE</string>
+    <string id="AverageWind">AVG WIND</string>
+    <string id="AverageSpeed">AVG SPEED</string>
+    <string id="MaxWind">MAX WIND</string>
+    <string id="LeastDepth">MIN DEPTH</string>
+
+    <!-- What Garmin Connect calls the boat values in a recording. -->
+    <string id="FitBoatSpeed">Boat speed (water)</string>
+    <string id="FitTrueWind">True wind speed</string>
+    <string id="FitApparentWind">Apparent wind speed</string>
+    <string id="FitDepth">Depth</string>
+    <string id="FitAverageWind">Average true wind</string>
+    <string id="FitMaxWind">Max true wind</string>
+    <string id="FitLeastDepth">Least depth</string>
+    <string id="FitKnots">kn</string>
+    <string id="FitMetresPerSecond">m/s</string>
+    <string id="FitMetres">m</string>
+    <string id="FitFeet">ft</string>
+
+    <!-- The demo: in the watch's menu while there is no boat, and on every page of it. -->
+    <string id="DemoStart">Demo</string>
+    <string id="DemoHint">Made-up values</string>
+    <string id="DemoStop">Stop the demo</string>
+    <string id="DemoMark">DEMO</string>
+
+    <!-- The glance (watches that have glances): the values from when the app was last closed, and how old they are. -->
+    <string id="GlanceOpen" scope="glance">Tap to open</string>
+    <string id="GlanceNow" scope="glance">just now</string>
+    <string id="GlanceMinutes" scope="glance">$1$ min ago</string>
+    <string id="GlanceHours" scope="glance">$1$ h ago</string>
+    <string id="GlanceDays" scope="glance">$1$ days ago</string>
+</strings>

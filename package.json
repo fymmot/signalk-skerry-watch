@@ -1,0 +1,83 @@
+{
+  "name": "signalk-skerry-watch",
+  "version": "0.1.0",
+  "description": "See your boat's Signal K data on a Garmin watch, over Bluetooth",
+  "license": "MIT",
+  "author": "fymmot",
+  "homepage": "https://github.com/fymmot/signalk-skerry-watch#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fymmot/signalk-skerry-watch.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fymmot/signalk-skerry-watch/issues"
+  },
+  "keywords": [
+    "signalk",
+    "signalk-node-server-plugin",
+    "signalk-webapp",
+    "signalk-category-instruments",
+    "signalk-category-utility",
+    "garmin",
+    "connect-iq",
+    "bluetooth",
+    "ble",
+    "watch",
+    "sailing",
+    "boat"
+  ],
+  "signalk-plugin-enabled-by-default": false,
+  "signalk": {
+    "displayName": "Skerry Watch",
+    "appIcon": "./assets/icon-signalk.png",
+    "screenshots": [
+      "./assets/screenshots/watch.png",
+      "./docs/editor.png",
+      "./docs/connection.png"
+    ],
+    "recommends": [
+      "@signalk/course-provider",
+      "signalk-anchoralarm-plugin",
+      "hoekens-anchor-alarm",
+      "@signalk/tracks-plugin"
+    ]
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "public",
+    "assets",
+    "docs/demo.gif",
+    "docs/connection.png",
+    "docs/editor.png",
+    "docs/screens",
+    "tools/pi-check.sh",
+    "tools/fake-watch.py",
+    "tools/count-updates.mjs",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && npm run build:web",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p test/tsconfig.json --noEmit && tsc -p web/tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepack": "npm run build",
+    "prepare": "npm run build",
+    "build:web": "node tools/build-web.mjs",
+    "web:dev": "npm run build && node tools/web-dev.mjs"
+  },
+  "dependencies": {
+    "@jellybrick/dbus-next": "^0.11.4",
+    "@js-temporal/polyfill": "^0.5.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "esbuild": "^0.25.12",
+    "typescript": "^5.8.3",
+    "vitest": "^4.1.12"
+  }
+}

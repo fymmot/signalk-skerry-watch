@@ -1,0 +1,19 @@
+{
+  "description": "One value of the watch's glance: the formatter's text and the unit the watch prints, and the text the glance gets. siUnit is the path's own unit.",
+  "cases": [
+    { "name": "a value and its unit", "value": "5.8", "format": "number", "unit": "kn", "siUnit": "m/s", "text": "5.8 kn" },
+    { "name": "no unit", "value": "3", "format": "number", "unit": "", "siUnit": null, "text": "3" },
+    { "name": "percent", "value": "86", "format": "number", "unit": "%", "siUnit": "ratio", "text": "86 %" },
+    { "name": "a plain angle gets its degree sign", "value": "212", "format": "number", "unit": "", "siUnit": "rad", "text": "212°" },
+    { "name": "and only one", "value": "212", "format": "number", "unit": "°", "siUnit": "rad", "text": "212°" },
+    { "name": "an angle with side loses its needle", "value": "38° S@38", "format": "angleSide", "unit": "", "siUnit": "rad", "text": "38° S" },
+    { "name": "dead ahead", "value": "0°@0", "format": "angleSide", "unit": "", "siUnit": "rad", "text": "0°" },
+    { "name": "no value has no unit", "value": "—", "format": "number", "unit": "kn", "siUnit": "m/s", "text": "—" },
+    { "name": "nor a degree sign", "value": "—", "format": "number", "unit": "", "siUnit": "rad", "text": "—" }
+  ],
+  "messages": [
+    { "configId": 7, "values": [["SOG", "5.8 kn"], ["HDG", "212°"], ["AWA", "38° S"]], "text": "S|7|SOG,5.8 kn;HDG,212°;AWA,38° S" },
+    { "configId": 8, "values": [["DEPTH", "—"]], "text": "S|8|DEPTH,—" },
+    { "configId": 8, "values": [["DEPTH", "1,2 m"], ["SOG", "5.8 kn"]], "text": "S|8|DEPTH,—;SOG,5.8 kn" }
+  ]
+}

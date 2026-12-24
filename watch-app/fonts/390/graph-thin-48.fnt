@@ -1,0 +1,18 @@
+info face="Roboto Condensed" size=48 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=1,1 outline=0
+common lineHeight=36 base=36 scaleW=320 scaleH=38 pages=1 packed=0 alphaChnl=0 redChnl=0 greenChnl=0 blueChnl=0
+page id=0 file="graph-thin-48.png"
+chars count=14
+char id=48 x=1 y=3 width=24 height=34 xoffset=0 yoffset=2 xadvance=24 page=0 chnl=15
+char id=49 x=27 y=3 width=24 height=34 xoffset=0 yoffset=2 xadvance=24 page=0 chnl=15
+char id=50 x=53 y=3 width=24 height=34 xoffset=0 yoffset=2 xadvance=24 page=0 chnl=15
+char id=51 x=79 y=3 width=23 height=34 xoffset=0 yoffset=2 xadvance=23 page=0 chnl=15
+char id=52 x=104 y=3 width=23 height=34 xoffset=0 yoffset=2 xadvance=23 page=0 chnl=15
+char id=53 x=129 y=3 width=24 height=34 xoffset=0 yoffset=2 xadvance=24 page=0 chnl=15
+char id=54 x=155 y=3 width=24 height=34 xoffset=0 yoffset=2 xadvance=24 page=0 chnl=15
+char id=55 x=181 y=3 width=24 height=34 xoffset=0 yoffset=2 xadvance=24 page=0 chnl=15
+char id=56 x=207 y=3 width=24 height=34 xoffset=0 yoffset=2 xadvance=24 page=0 chnl=15
+char id=57 x=233 y=3 width=23 height=34 xoffset=0 yoffset=2 xadvance=23 page=0 chnl=15
+char id=46 x=258 y=32 width=12 height=5 xoffset=0 yoffset=31 xadvance=12 page=0 chnl=15
+char id=45 x=272 y=20 width=12 height=17 xoffset=0 yoffset=19 xadvance=12 page=0 chnl=15
+char id=58 x=286 y=11 width=11 height=26 xoffset=0 yoffset=10 xadvance=11 page=0 chnl=15
+char id=176 x=299 y=1 width=18 height=36 xoffset=0 yoffset=0 xadvance=18 page=0 chnl=15

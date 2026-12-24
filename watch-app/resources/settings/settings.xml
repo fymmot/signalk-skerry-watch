@@ -1,0 +1,15 @@
+<settings>
+    <setting propertyKey="@Properties.boatName" title="@Strings.BoatSettingTitle" prompt="@Strings.BoatSettingPrompt">
+        <settingConfig type="alphaNumeric" />
+    </setting>
+    <setting propertyKey="@Properties.compassRing" title="@Strings.RingSettingTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.RingOff</listEntry>
+            <listEntry value="1">@Strings.RingNorthUp</listEntry>
+            <listEntry value="2">@Strings.RingWatchCompass</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.nightMode" title="@Strings.NightMode">
+        <settingConfig type="boolean" />
+    </setting>
+</settings>

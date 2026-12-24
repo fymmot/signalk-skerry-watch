@@ -1,0 +1,5 @@
+<strings>
+    <string id="DeviceModel">fr255m</string>
+    <!-- No touch screen. -->
+    <string id="GlanceOpen" scope="glance">Press to open</string>
+</strings>

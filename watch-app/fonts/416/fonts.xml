@@ -1,0 +1,18 @@
+<fonts>
+    <!-- Roboto Condensed (Apache License 2.0), made by tools/graph-font.py. Don't edit. -->
+    <font id="ValueHuge" filename="graph-value-128.fnt" antialias="true"/>
+    <font id="ThinHuge" filename="graph-thin-128.fnt" antialias="true"/>
+    <font id="GraphValue" filename="graph-value-103.fnt" antialias="true"/>
+    <font id="ThinLarge" filename="graph-thin-103.fnt" antialias="true"/>
+    <font id="GraphValueSmall" filename="graph-value-76.fnt" antialias="true"/>
+    <font id="ThinMedium" filename="graph-thin-76.fnt" antialias="true"/>
+    <font id="ValueCell" filename="graph-value-52.fnt" antialias="true"/>
+    <font id="ThinCell" filename="graph-thin-52.fnt" antialias="true"/>
+    <font id="ValueTiny" filename="graph-value-38.fnt" antialias="true"/>
+    <font id="ThinTiny" filename="graph-thin-38.fnt" antialias="true"/>
+    <font id="GraphNumber" filename="graph-number-29.fnt" antialias="true"/>
+    <font id="GraphSpan" filename="graph-text-23.fnt" antialias="true"/>
+    <font id="GraphLabel" filename="graph-text-25.fnt" antialias="true"/>
+    <font id="GraphHint" filename="graph-text-27.fnt" antialias="true"/>
+    <font id="GraphUnit" filename="graph-text-32.fnt" antialias="true"/>
+</fonts>

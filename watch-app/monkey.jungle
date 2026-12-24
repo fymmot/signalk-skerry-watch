@@ -1,0 +1,134 @@
+project.manifest = manifest.xml
+
+# Unit tests live in test/. Functions marked (:test) are left out of normal builds.
+base.sourcePath = source;test
+
+# What differs between watches, each in a folder of its own:
+#   source-amoled or source-mip      the colours, and whether the screen dims
+#   source-vector or source-bitmap   the watch's own fonts at any size, or ours from fonts/<screen width>
+#   source-glance or source-noglance
+# To add a watch: a line for each path below, devices/<id>/strings.xml, the manifest, and its name in web/watchPanel.ts.
+amoled = $(base.sourcePath);source-glance;source-amoled
+mip = $(base.sourcePath);source-glance;source-mip
+
+# vívoactive
+vivoactive4s.sourcePath = $(base.sourcePath);source-noglance;source-mip;source-bitmap
+vivoactive4s.resourcePath = $(base.resourcePath);devices/vivoactive4s;icons/30;fonts/218
+vivoactive5.sourcePath = $(amoled);source-bitmap
+vivoactive5.resourcePath = $(base.resourcePath);devices/vivoactive5;icons/56;fonts/390
+vivoactive6.sourcePath = $(amoled);source-vector
+vivoactive6.resourcePath = $(base.resourcePath);devices/vivoactive6;icons/54
+
+# Venu
+venu2.sourcePath = $(amoled);source-bitmap
+venu2.resourcePath = $(base.resourcePath);devices/venu2;icons/70;fonts/416
+venu2plus.sourcePath = $(amoled);source-bitmap
+venu2plus.resourcePath = $(base.resourcePath);devices/venu2plus;icons/70;fonts/416
+venu2s.sourcePath = $(amoled);source-bitmap
+venu2s.resourcePath = $(base.resourcePath);devices/venu2s;icons/61;fonts/360
+venu3.sourcePath = $(amoled);source-bitmap
+venu3.resourcePath = $(base.resourcePath);devices/venu3;icons/70;fonts/454
+venu3s.sourcePath = $(amoled);source-bitmap
+venu3s.resourcePath = $(base.resourcePath);devices/venu3s;icons/70;fonts/390
+venu441mm.sourcePath = $(amoled);source-vector
+venu441mm.resourcePath = $(base.resourcePath);devices/venu441mm;icons/54
+venu445mm.sourcePath = $(amoled);source-vector
+venu445mm.resourcePath = $(base.resourcePath);devices/venu445mm;icons/65
+
+# Forerunner
+fr70.sourcePath = $(amoled);source-vector
+fr70.resourcePath = $(base.resourcePath);devices/fr70;icons/54
+fr165.sourcePath = $(amoled);source-vector
+fr165.resourcePath = $(base.resourcePath);devices/fr165;icons/54
+fr165m.sourcePath = $(amoled);source-vector
+fr165m.resourcePath = $(base.resourcePath);devices/fr165m;icons/54
+fr170.sourcePath = $(amoled);source-vector
+fr170.resourcePath = $(base.resourcePath);devices/fr170;icons/54
+fr170m.sourcePath = $(amoled);source-vector
+fr170m.resourcePath = $(base.resourcePath);devices/fr170m;icons/54
+fr255.sourcePath = $(mip);source-bitmap
+fr255.resourcePath = $(base.resourcePath);devices/fr255;icons/40;fonts/260
+fr255m.sourcePath = $(mip);source-bitmap
+fr255m.resourcePath = $(base.resourcePath);devices/fr255m;icons/40;fonts/260
+fr255s.sourcePath = $(mip);source-bitmap
+fr255s.resourcePath = $(base.resourcePath);devices/fr255s;icons/40;fonts/218
+fr255sm.sourcePath = $(mip);source-bitmap
+fr255sm.resourcePath = $(base.resourcePath);devices/fr255sm;icons/40;fonts/218
+fr265.sourcePath = $(amoled);source-vector
+fr265.resourcePath = $(base.resourcePath);devices/fr265;icons/60
+fr265s.sourcePath = $(amoled);source-vector
+fr265s.resourcePath = $(base.resourcePath);devices/fr265s;icons/60
+fr57042mm.sourcePath = $(amoled);source-vector
+fr57042mm.resourcePath = $(base.resourcePath);devices/fr57042mm;icons/54
+fr57047mm.sourcePath = $(amoled);source-vector
+fr57047mm.resourcePath = $(base.resourcePath);devices/fr57047mm;icons/65
+fr955.sourcePath = $(mip);source-vector
+fr955.resourcePath = $(base.resourcePath);devices/fr955;icons/40
+fr965.sourcePath = $(amoled);source-vector
+fr965.resourcePath = $(base.resourcePath);devices/fr965;icons/65
+fr970.sourcePath = $(amoled);source-vector
+fr970.resourcePath = $(base.resourcePath);devices/fr970;icons/65
+
+# fēnix
+fenix7.sourcePath = $(mip);source-vector
+fenix7.resourcePath = $(base.resourcePath);devices/fenix7;icons/40
+fenix7pro.sourcePath = $(mip);source-vector
+fenix7pro.resourcePath = $(base.resourcePath);devices/fenix7pro;icons/40
+fenix7pronowifi.sourcePath = $(mip);source-vector
+fenix7pronowifi.resourcePath = $(base.resourcePath);devices/fenix7pronowifi;icons/40
+fenix7s.sourcePath = $(mip);source-vector
+fenix7s.resourcePath = $(base.resourcePath);devices/fenix7s;icons/40
+fenix7spro.sourcePath = $(mip);source-vector
+fenix7spro.resourcePath = $(base.resourcePath);devices/fenix7spro;icons/40
+fenix7x.sourcePath = $(mip);source-vector
+fenix7x.resourcePath = $(base.resourcePath);devices/fenix7x;icons/40
+fenix7xpro.sourcePath = $(mip);source-vector
+fenix7xpro.resourcePath = $(base.resourcePath);devices/fenix7xpro;icons/40
+fenix7xpronowifi.sourcePath = $(mip);source-vector
+fenix7xpronowifi.resourcePath = $(base.resourcePath);devices/fenix7xpronowifi;icons/40
+fenix843mm.sourcePath = $(amoled);source-vector
+fenix843mm.resourcePath = $(base.resourcePath);devices/fenix843mm;icons/60
+fenix847mm.sourcePath = $(amoled);source-vector
+fenix847mm.resourcePath = $(base.resourcePath);devices/fenix847mm;icons/65
+fenix8pro47mm.sourcePath = $(amoled);source-vector
+fenix8pro47mm.resourcePath = $(base.resourcePath);devices/fenix8pro47mm;icons/65
+fenix8solar47mm.sourcePath = $(mip);source-vector
+fenix8solar47mm.resourcePath = $(base.resourcePath);devices/fenix8solar47mm;icons/40
+fenix8solar51mm.sourcePath = $(mip);source-vector
+fenix8solar51mm.resourcePath = $(base.resourcePath);devices/fenix8solar51mm;icons/40
+fenix943mm.sourcePath = $(amoled);source-vector
+fenix943mm.resourcePath = $(base.resourcePath);devices/fenix943mm;icons/60
+fenix947mm.sourcePath = $(amoled);source-vector
+fenix947mm.resourcePath = $(base.resourcePath);devices/fenix947mm;icons/65
+fenix9pro43mm.sourcePath = $(amoled);source-vector
+fenix9pro43mm.resourcePath = $(base.resourcePath);devices/fenix9pro43mm;icons/60
+fenix9pro47mm.sourcePath = $(amoled);source-vector
+fenix9pro47mm.resourcePath = $(base.resourcePath);devices/fenix9pro47mm;icons/65
+fenix9pro51mm.sourcePath = $(amoled);source-vector
+fenix9pro51mm.resourcePath = $(base.resourcePath);devices/fenix9pro51mm;icons/65
+fenix9prosolar47mm.sourcePath = $(mip);source-vector
+fenix9prosolar47mm.resourcePath = $(base.resourcePath);devices/fenix9prosolar47mm;icons/40
+fenix9prosolar51mm.sourcePath = $(mip);source-vector
+fenix9prosolar51mm.resourcePath = $(base.resourcePath);devices/fenix9prosolar51mm;icons/40
+fenixe.sourcePath = $(amoled);source-vector
+fenixe.resourcePath = $(base.resourcePath);devices/fenixe;icons/60
+
+# epix, Enduro and MARQ
+epix2.sourcePath = $(amoled);source-vector
+epix2.resourcePath = $(base.resourcePath);devices/epix2;icons/60
+epix2pro42mm.sourcePath = $(amoled);source-vector
+epix2pro42mm.resourcePath = $(base.resourcePath);devices/epix2pro42mm;icons/60
+epix2pro47mm.sourcePath = $(amoled);source-vector
+epix2pro47mm.resourcePath = $(base.resourcePath);devices/epix2pro47mm;icons/60
+epix2pro51mm.sourcePath = $(amoled);source-vector
+epix2pro51mm.resourcePath = $(base.resourcePath);devices/epix2pro51mm;icons/60
+enduro3.sourcePath = $(mip);source-vector
+enduro3.resourcePath = $(base.resourcePath);devices/enduro3;icons/40
+enduro4.sourcePath = $(mip);source-vector
+enduro4.resourcePath = $(base.resourcePath);devices/enduro4;icons/40
+marq2.sourcePath = $(amoled);source-vector
+marq2.resourcePath = $(base.resourcePath);devices/marq2;icons/60
+marq2aviator.sourcePath = $(amoled);source-vector
+marq2aviator.resourcePath = $(base.resourcePath);devices/marq2aviator;icons/60
+marq3.sourcePath = $(amoled);source-vector
+marq3.resourcePath = $(base.resourcePath);devices/marq3;icons/65

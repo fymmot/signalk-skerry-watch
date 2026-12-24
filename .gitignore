@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.claude/
+.env
+.env.local
+*.tgz
+__pycache__/
+public/app.js
+public/app.js.map
+public/index.html
+release/
+developer_key*
+public/assets/
