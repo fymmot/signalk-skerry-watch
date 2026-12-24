@@ -94,9 +94,9 @@ def web_app():
 
 def needs(work):
     """The boat's server on the left, and the watch on the right."""
-    server = f'<rect x="60" y="592" width="340" height="292" rx="32" fill="{PAPER}"/>' + "".join(
+    server = f'<rect x="60" y="545" width="340" height="336" rx="32" fill="{PAPER}"/>' + "".join(
         text(230, y, words, size, SEA, weight, "middle")
-        for y, words, size, weight in ((679, "Signal K", 50, 700), (732, "server", 50, 700), (788, "with the Skerry", 38, 400), (831, "Watch plugin", 38, 400)))
+        for y, words, size, weight in ((632, "Signal K", 50, 700), (685, "server", 50, 700), (741, "with Bluetooth", 38, 400), (785, "and the Skerry", 38, 400), (828, "Watch plugin", 38, 400)))
     dots = "".join(f'<circle cx="{x}" cy="707" r="7" fill="{CLAY}"/>' for x in (417, 445, 473))
     return server + dots + screen("two-values", work, 730, 707, 240)
 
@@ -151,7 +151,7 @@ def main():
         hero = (
             chart("chart-hero.svg") + whole_watch("wind-dial", work, 1130, 360, 1.86)
             + title(90, 263, "Skerry Watch", 98) + text(92, 350, "Your boat’s data", 54, MIST) + text(92, 414, "on your wrist", 54, MIST)
-            + text(92, 515, "Needs a Signal K server on your boat", 40, CLAY, 700))
+            + text(92, 515, "Needs a Signal K server with Bluetooth", 40, CLAY, 700))
         draw(svg(1440, 720, hero), OUT / "hero.jpg", 1440, 720, 2000, work, env)
 
 
