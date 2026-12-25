@@ -132,6 +132,14 @@ def fonts(work):
     return {**os.environ, "PANGOCAIRO_BACKEND": "fc", "FONTCONFIG_FILE": str(work / "fonts.conf")}
 
 
+def add_jfif(path):
+    """Puts the usual JFIF header first in the file. ffmpeg leaves it out, and Garmin's form then says it isn't a JPG."""
+    data = path.read_bytes()
+    if data[2:4] != b"\xff\xe0":
+        header = b"\xff\xe0\x00\x10JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00"
+        path.write_bytes(data[:2] + header + data[2:])
+
+
 def draw(source, path, width, height, limit_kb, work, env):
     """As PNG, or as the best JPEG within the store's limit."""
     png = path if path.suffix == ".png" else work / "picture.png"
@@ -139,6 +147,7 @@ def draw(source, path, width, height, limit_kb, work, env):
     if path.suffix == ".jpg":
         for quality in range(2, 12):
             run("ffmpeg", "-y", "-loglevel", "error", "-i", png, "-pix_fmt", "yuvj444p", "-q:v", quality, path)
+            add_jfif(path)
             if path.stat().st_size <= limit_kb * 1000:
                 break
     size = path.stat().st_size / 1000

@@ -55,7 +55,7 @@ GET STARTED
 
 1. In Signal K, install Skerry Watch from the App Store, restart the server and enable the plugin.
 2. Open Skerry Watch on your watch while you're close to the server. It finds your boat and shows a few pages to start with.
-3. To change the pages, open Webapps > Skerry Watch in Signal K, on a phone, tablet or computer.
+3. To change the pages, open Webapps in Signal K and choose Skerry Watch, on a phone, tablet or computer.
 
 GOOD TO KNOW
 
