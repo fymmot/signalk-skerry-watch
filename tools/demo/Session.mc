@@ -40,25 +40,20 @@ class Session {
         Demo.step = _at;
         var step = _steps[_at];
         var model = _model;
-        if (step[0].length() == 0) {
-            // Still looking for the boat.
-            model.pages = null;
-            model.configId = null;
-        } else {
-            if (model.pages == null) {
-                model.applyConfig(Protocol.parse(demoConfig()));
-                model.applyRoute(Protocol.parse(demoRoute()));
-                model.applyTrail(Protocol.parse(demoTrail()));
-                model.trends.put(5, demoTrend());
-            }
-            if (step[7].length() > 0) {
-                var config = Protocol.parse(step[7]);
-                if (model.configId != config.configId) {
-                    model.applyConfig(config);
-                }
-            }
-            model.applyValues(Protocol.parse(step[0]));
+        if (_at == 0) {
+            // Also when it starts again: the last screen has its own pages.
+            model.applyConfig(Protocol.parse(demoConfig()));
+            model.applyRoute(Protocol.parse(demoRoute()));
+            model.applyTrail(Protocol.parse(demoTrail()));
+            model.trends.put(5, demoTrend());
         }
+        if (step[7].length() > 0) {
+            var config = Protocol.parse(step[7]);
+            if (model.configId != config.configId) {
+                model.applyConfig(config);
+            }
+        }
+        model.applyValues(Protocol.parse(step[0]));
         model.pageIndex = step[1];
         model.night = step[2];
         // As if the watch's own compass turned it.

@@ -2,7 +2,7 @@
 
 **Your boat's Signal K data on your Garmin smartwatch**
 
-![The watch app: finding the boat, a wind dial, speed and depth, a graph of the depth, the battery, a low battery in orange and then red, the next turn, the route map, the menu with Record sail, a sail being recorded and its summary, the boat at anchor, a compass ring that turns, night mode, and pages with one, two and three values.](docs/demo.gif)
+![The watch app: a wind dial, speed and depth, a graph of the depth, the battery, a low battery in orange and then red, the next turn, the route map, the menu with Record sail, a sail being recorded and its summary, the boat at anchor, a compass ring that turns, night mode, and pages with one, two and three values.](docs/demo.gif)
 
 Skerry Watch shows your speed, depth, wind, course and more on your wrist. The watch connects straight to your Signal K
 server over Bluetooth, so it works without a phone or internet.
