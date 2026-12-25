@@ -45,7 +45,6 @@ Updates and the phone link find the watch app by this id. Never change it.
 | `source-vector/`, `source-bitmap/` | By fonts: the watch's own Roboto Condensed at any size, or the app's from `fonts/`. |
 | `source-glance/`, `source-noglance/` | The glance, or none. |
 | `source/PageView.mc` | Draws the pages (one value, two values, one large and two small, wind dial, course and its route map, anchor) and the states. |
-| `source/Skerries.mc` | The points of the waiting screen's picture: the icon's skerries and depth lines. |
 | `source/DemoTrip.mc` | The demo: five minutes of made-up sailing, worked out from the time, in a model of its own. |
 | `source/SailRecorder.mc` | Records a sail as a Garmin activity, with the boat values the plugin sends for it. |
 | `source/PageDelegate.mc` | Swipe up or down between pages; a tap on the course page shows its route map, and a tap on a value its history. The menus, also those for recording. |
@@ -61,7 +60,7 @@ Updates and the phone link find the watch app by this id. Never change it.
 | `resources/` | Strings. |
 | `devices/` | For each watch, the model it sends in the hello. |
 | `fonts/` | The app's own fonts for each screen width, made from Roboto Condensed (Apache License 2.0) by `../tools/graph-font.py`. |
-| `icons/` | The launcher icon in each size. The 30 and 40 pixel ones are for watches with 64 colours, and come from `launcher-64-colours.svg`, which has fewer details; the others come from `../assets/icon.svg`. After a change, make the PNGs again with `rsvg-convert`. Signal K's list of apps has its own, `../assets/icon-signalk.png` from `icon-signalk.svg`, with the same picture on a watch. Give it a new name when it changes: browsers keep the old one. |
+| `icons/` | The launcher icon in each size. The 30 and 40 pixel ones are for watches with 64 colours, and come from `launcher-64-colours.svg`, in black and white on whole pixels; the others come from `../assets/icon.svg`. The mark is the chart symbol for a rock awash. Keep it upright and without a ring around it. After a change, make the PNGs again with `rsvg-convert`. Signal K's list of apps has its own, `../assets/icon-signalk-2.png` from `icon-signalk-2.svg`, with the same picture on a watch. Give it a new name when it changes: browsers keep the old one. |
 
 ## Watches
 

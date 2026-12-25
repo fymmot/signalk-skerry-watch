@@ -61,7 +61,9 @@ new look for a small and a large watch before building it.
 - The course page shows the next turn: no warning for being off the route, no laylines. The route map shows only the
   planned route, and no line from the boat, as the watch doesn't know where land is.
 - The anchor page only shows the anchor. The alarm is the anchor plugin's, and the watch just buzzes with it.
-- The skerries and depth lines are for the waiting screen, the icon and the store pictures, not for pages with values.
+- The waiting screen is text with three dots above it that light up one at a time. It has no picture.
+- The icon is the chart symbol for a rock awash, in ink on paper. Keep it upright and never put a ring around it.
+- Depth lines are only for the store pictures, not for the app.
 
 **Type**
 

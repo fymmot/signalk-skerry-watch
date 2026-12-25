@@ -40,10 +40,6 @@ class PageView extends WatchUi.View {
 
     private var _model as Model;
 
-    // The waiting screen's picture (Skerries), held only while it shows.
-    private var _islands as Array<Array<Array<Numeric>>> or Null = null;
-    private var _depthLines as Array<Array<Array<Array<Numeric>>>> or Null = null;
-
     private var _w as Number = 218;
     private var _h as Number = 218;
     private var _cx as Number = 109;
@@ -61,13 +57,15 @@ class PageView extends WatchUi.View {
         [36.9, 133.0], [36.3, 144.0], [35.0, 155.0], [32.9, 166.0], [30.3, 176.0], [28.0, 183.0], [25.7, 188.9], [12.9, 191.0], [0.0, 191.7]
     ] as Array<Array<Numeric>>;
 
-    // The waiting screen: its words from here to here at most, the space between them, how far up its picture may go,
-    // and over how much it fades out above the words.
-    private const WORDS_TOP as Number = 124;
-    private const WORDS_END as Number = 197;
+    // Between a message's title and its hint, and how wide the hint may be.
     private const HINT_GAP as Number = 6;
-    private const PICTURE_UP as Number = 14;
-    private const FADE as Number = 22;
+    private const HINT_WIDTH as Number = 150;
+
+    // The waiting screen's three dots: their radius, from one to the next, and from their middle to the title.
+    private const WAIT_DOTS as Number = 3;
+    private const WAIT_DOT as Float = 3.8;
+    private const WAIT_DOTS_APART as Number = 15;
+    private const WAIT_DOTS_UP as Number = 19;
 
     // For values, largest first, and the height of their digits in 218 px (0.71 of the size).
     private const VALUE_CAPS as Array<Float> = [47.7, 38.2, 28.6, 19.1, 14.3, 10.7] as Array<Float>;
@@ -193,8 +191,6 @@ class PageView extends WatchUi.View {
             drawWaiting(dc, low);
             return;
         }
-        _islands = null;
-        _depthLines = null;
         var page = _model.currentPage();
         if (page == null) {
             drawMessage(dc, str(:emptyTitle), str(:emptyHint));
@@ -1940,7 +1936,7 @@ class PageView extends WatchUi.View {
         var markW = state == :off ? 0 : 2 * r + 4.5 * _s;
         var x = _cx - (markW + textW) / 2;
         smooth(dc, true);
-        // Over the anchor page's boat, or the waiting screen's picture.
+        // Over the anchor page's boat.
         dc.setColor(BLACK, Graphics.COLOR_TRANSPARENT);
         dc.fillRectangle(x - 2 * _s, midY - 5 * _s, markW + textW + 4 * _s, 11 * _s);
         if (state != :off) {
@@ -2101,15 +2097,15 @@ class PageView extends WatchUi.View {
 
     // No pages, Update needed, Can't show this page.
     private function drawMessage(dc as Graphics.Dc, title as String, hint as String) as Void {
-        drawWords(dc, messageTitle(title), messageHint(hint, 150), y(78));
+        drawWords(dc, messageTitle(title), messageHint(hint), y(78));
     }
 
     private function messageTitle(title as String) as String {
         return orEmpty(Graphics.fitTextToArea(title, Graphics.FONT_MEDIUM, 190 * _s, 70 * _s, true));
     }
 
-    private function messageHint(hint as String, width as Number) as String {
-        return orEmpty(Graphics.fitTextToArea(hint, Graphics.FONT_XTINY, width * _s, 70 * _s, true));
+    private function messageHint(hint as String) as String {
+        return orEmpty(Graphics.fitTextToArea(hint, Graphics.FONT_XTINY, HINT_WIDTH * _s, 70 * _s, true));
     }
 
     // `top` is the title's, on the screen.
@@ -2121,83 +2117,29 @@ class PageView extends WatchUi.View {
         dc.drawText(_cx, top + titleH + HINT_GAP * _s, Graphics.FONT_XTINY, hint, Graphics.TEXT_JUSTIFY_CENTER);
     }
 
-    // Waiting for data: the icon's skerries over the words, and the depth lines around them lighting up one after
-    // another, outwards. On a dimmed screen only the words, in the same place.
+    // Waiting for data: the words, and three dots above them that light up one at a time, so that it shows that the app is
+    // at work. The dots and the words are in the middle of the screen together. On a dimmed screen only the words, in the
+    // same place.
     private function drawWaiting(dc as Graphics.Dc, low as Boolean) as Void {
         var title = messageTitle(str(:waitingTitle));
-        var hint = messageHint(str(:waitingHint), 138);
-        var height = dc.getTextDimensions(title, Graphics.FONT_MEDIUM)[1] + HINT_GAP * _s
+        var hint = messageHint(str(:waitingHint));
+        var words = dc.getTextDimensions(title, Graphics.FONT_MEDIUM)[1] + HINT_GAP * _s
             + dc.getTextDimensions(hint, Graphics.FONT_XTINY)[1];
-        // Higher up where the watch's own fonts are tall, and the picture with it, but not so far that it leaves the screen.
-        var top = y(WORDS_TOP);
-        if (top + height > y(WORDS_END)) {
-            top = (y(WORDS_END) - height).toFloat();
-        }
+        var dots = (WAIT_DOT + WAIT_DOTS_UP) * _s;
+        var top = (_cy - (dots + words) / 2 + dots).toFloat();
         if (!low) {
-            var up = y(WORDS_TOP) - top;
-            drawSkerries(dc, up > PICTURE_UP * _s ? -PICTURE_UP * _s : -up, top);
+            drawWaitingDots(dc, top - WAIT_DOTS_UP * _s);
         }
         drawWords(dc, title, hint, top);
     }
 
-    // Moved `down` px, and faded out towards `end`.
-    private function drawSkerries(dc as Graphics.Dc, down as Numeric, end as Float) as Void {
-        var lines = _depthLines;
-        var islands = _islands;
-        if (lines == null || islands == null) {
-            lines = Skerries.depthLines();
-            islands = Skerries.islands();
-            _depthLines = lines;
-            _islands = islands;
-        }
-        var colours = _model.night ? [_white, _grey, _dark] as Array<Number> : Screen.DEPTH_LINES;
+    // The next one lights up each second, as often as the screen is drawn.
+    private function drawWaitingDots(dc as Graphics.Dc, midY as Numeric) as Void {
+        var lit = (System.getTimer() / 1000) % WAIT_DOTS;
         smooth(dc, true);
-        // One step more than there are lines: a pause before the first lights up again.
-        var step = (System.getTimer() / 1000) % (lines.size() + 1);
-        var width = pen(4.5);
-        var r = width / 2;
-        dc.setPenWidth(width);
-        // Some 170 pieces each second, so the sums are done here and not by px() and y(): the watch stops an app that
-        // draws for too long.
-        var scale = _s;
-        var left = px(0);
-        var top = y(0) + down;
-        var fade = FADE * scale;
-        var steps = Screen.FADE_STEPS;
-        for (var i = lines.size() - 1; i >= 0; i--) {
-            var since = (step - i + lines.size() + 1) % (lines.size() + 1);
-            var colour = colours[since < 2 ? since : 2];
-            for (var j = 0; j < lines[i].size(); j++) {
-                var piece = lines[i][j];
-                var count = piece.size();
-                var x1 = left + piece[0][0] * scale;
-                var y1 = top + piece[0][1] * scale;
-                dc.setColor(colour, Graphics.COLOR_TRANSPARENT);
-                for (var k = 1; k < count; k++) {
-                    var at = piece[k];
-                    var x2 = left + at[0] * scale;
-                    var y2 = top + at[1] * scale;
-                    var over = end - y2;
-                    if (over > 0) {
-                        if (steps > 1) {
-                            dc.setColor(over >= fade ? colour : blend(BLACK, colour, (over * steps / fade + 1).toNumber(), steps), Graphics.COLOR_TRANSPARENT);
-                        }
-                        dc.drawLine(x1, y1, x2, y2);
-                        dc.fillCircle(x2, y2, r);
-                    }
-                    x1 = x2;
-                    y1 = y2;
-                }
-            }
-        }
-        dc.setPenWidth(1);
-        dc.setColor(_model.night ? _red : Screen.LAND, Graphics.COLOR_TRANSPARENT);
-        for (var i = 0; i < islands.size(); i++) {
-            var shore = [] as Array<Graphics.Point2D>;
-            for (var k = 0; k < islands[i].size(); k++) {
-                shore.add([px(islands[i][k][0]), y(islands[i][k][1]) + down]);
-            }
-            dc.fillPolygon(shore);
+        for (var i = 0; i < WAIT_DOTS; i++) {
+            dc.setColor(i == lit ? _white : _dark, Graphics.COLOR_TRANSPARENT);
+            dc.fillCircle(_cx + (i - (WAIT_DOTS - 1) / 2.0) * WAIT_DOTS_APART * _s, midY, WAIT_DOT * _s);
         }
         smooth(dc, false);
     }

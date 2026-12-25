@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- icon.svg on a watch, for Signal K's list of apps, where the icon has to say that this is for a watch. -->
+  <clipPath id="face"><rect width="128" height="128" rx="28"/></clipPath>
+  <clipPath id="tile"><rect width="128" height="128" rx="29"/></clipPath>
+  <g clip-path="url(#face)">
+    <rect width="128" height="128" fill="#f6efe4"/>
+    <path d="M34 64L40 -4H88L94 64L88 132H40Z" fill="#3b6473"/>
+    <g fill="#163742">
+      <rect x="107.5" y="57.5" width="8" height="13" rx="3" transform="rotate(-24 64 64)"/>
+      <rect x="107.5" y="57.5" width="8" height="13" rx="3" transform="rotate(24 64 64)"/>
+      <circle cx="64" cy="64" r="49"/>
+    </g>
+    <circle cx="64" cy="64" r="44" fill="#000000"/>
+    <g transform="translate(34 34) scale(0.46875)" clip-path="url(#tile)">
+      <rect width="128" height="128" fill="#eee2cc"/>
+      <g fill="#1d1d1b">
+      <path d="M25 57.565h78v12.87H25zM57.565 25h12.87v78h-12.87z"/>
+      <circle cx="32.293" cy="32.293" r="8.697"/>
+      <circle cx="95.707" cy="32.293" r="8.697"/>
+      <circle cx="95.707" cy="95.707" r="8.697"/>
+      <circle cx="32.293" cy="95.707" r="8.697"/>
+    </g>
+    </g>
+  </g>
+</svg>

@@ -16,7 +16,7 @@ SAILED = 5220  # s: LEGS at 5.8 kn
 # of the screen each: "" for nothing yet, "menu" for the watch's menu (record.py draws it), "gps" while it waits for a
 # position, the seconds recorded, or "track" and "numbers" for the summary.
 SCREENS = [
-    ("Finds the boat by itself", None, {"steps": 10, "ms": 500}),  # one round of the depth lines, at their own speed
+    ("Finds the boat by itself", None, {"steps": 10, "ms": 500}),  # the waiting dots at their own speed, more than one round
     ("Wind, apparent and true", WIND, {}),
     ("Speed and depth", SPEED, {"tap": (109, 152)}),
     ("Tap a value for its last hour", SPEED, {"graph": 1}),
