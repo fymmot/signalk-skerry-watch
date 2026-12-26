@@ -25,6 +25,10 @@ module Screen {
     const GRAPH_OTHER as Array<Number> = [0xFFFFFF, 0x6A6A6A, 0x262626] as Array<Number>;
     const GRAPH_NIGHT as Array<Number> = [0xFF5555, 0x5A1A16, 0x260B09] as Array<Number>;
 
+    // The sea on the waiting screen: the swell behind, and the one in front.
+    const SEA as Array<Number> = [0x2C5085, 0x1E3557] as Array<Number>;
+    const SEA_NIGHT as Array<Number> = [0x550000, 0x2A0000] as Array<Number>;
+
     // The watch can dim the screen and keep the app on it.
     function dims() as Boolean {
         return true;

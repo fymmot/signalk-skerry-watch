@@ -9,7 +9,7 @@ All notable changes to this plugin. The format follows
 - New icon: two low skerries on the horizon.
 - The web app has new colours, navy and gold.
 - On the watch, the app is now called just Skerry.
-- While the watch looks for your boat, it shows only text and three moving dots.
+- While the watch looks for your boat, it shows only text over a slow swell.
 
 ## 0.1.0 (2026-12-24)
 

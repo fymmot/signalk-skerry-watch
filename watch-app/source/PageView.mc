@@ -32,6 +32,8 @@ class PageView extends WatchUi.View {
     private var _alarm as Number = RED;
     // The boat on a map: white, darker on the dimmed anchor page.
     private var _boat as Number = WHITE;
+    // What is behind the strip at the bottom: black, or the sea.
+    private var _ground as Number = BLACK;
     // A page's large values: white, but on the graph the colour of its line.
     private var _value as Number = WHITE;
 
@@ -61,11 +63,11 @@ class PageView extends WatchUi.View {
     private const HINT_GAP as Number = 6;
     private const HINT_WIDTH as Number = 150;
 
-    // The waiting screen's three dots: their radius, from one to the next, and from their middle to the title.
-    private const WAIT_DOTS as Number = 3;
-    private const WAIT_DOT as Float = 3.8;
-    private const WAIT_DOTS_APART as Number = 15;
-    private const WAIT_DOTS_UP as Number = 19;
+    // The waiting screen: the middle of its words, the horizon, and how many pieces the swells are drawn in (a polygon
+    // can have 64 points).
+    private const WAIT_WORDS as Number = 94;
+    private const SEA_TOP as Number = 158;
+    private const SEA_STEPS as Number = 36;
 
     // For values, largest first, and the height of their digits in 218 px (0.71 of the size).
     private const VALUE_CAPS as Array<Float> = [47.7, 38.2, 28.6, 19.1, 14.3, 10.7] as Array<Float>;
@@ -263,6 +265,7 @@ class PageView extends WatchUi.View {
         }
         _value = _white;
         _boat = _white;
+        _ground = BLACK;
     }
 
     // The screen dimmed (always on, AMOLED): the pages as they are, in dark greys (reds at night) and
@@ -1937,7 +1940,7 @@ class PageView extends WatchUi.View {
         var x = _cx - (markW + textW) / 2;
         smooth(dc, true);
         // Over the anchor page's boat.
-        dc.setColor(BLACK, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(_ground, Graphics.COLOR_TRANSPARENT);
         dc.fillRectangle(x - 2 * _s, midY - 5 * _s, markW + textW + 4 * _s, 11 * _s);
         if (state != :off) {
             drawRecordingMark(dc, x + r, midY, r, state, low);
@@ -2117,31 +2120,44 @@ class PageView extends WatchUi.View {
         dc.drawText(_cx, top + titleH + HINT_GAP * _s, Graphics.FONT_XTINY, hint, Graphics.TEXT_JUSTIFY_CENTER);
     }
 
-    // Waiting for data: the words, and three dots above them that light up one at a time, so that it shows that the app is
-    // at work. The dots and the words are in the middle of the screen together. On a dimmed screen only the words, in the
-    // same place.
+    // Waiting for data: the words, over a sea that drifts a little each second, so that it shows that the app is at work.
+    // On a dimmed screen only the words, in the same place.
     private function drawWaiting(dc as Graphics.Dc, low as Boolean) as Void {
         var title = messageTitle(str(:waitingTitle));
         var hint = messageHint(str(:waitingHint));
         var words = dc.getTextDimensions(title, Graphics.FONT_MEDIUM)[1] + HINT_GAP * _s
             + dc.getTextDimensions(hint, Graphics.FONT_XTINY)[1];
-        var dots = (WAIT_DOT + WAIT_DOTS_UP) * _s;
-        var top = (_cy - (dots + words) / 2 + dots).toFloat();
         if (!low) {
-            drawWaitingDots(dc, top - WAIT_DOTS_UP * _s);
+            drawSea(dc);
         }
-        drawWords(dc, title, hint, top);
+        drawWords(dc, title, hint, y(WAIT_WORDS) - words / 2);
     }
 
-    // The next one lights up each second, as often as the screen is drawn.
-    private function drawWaitingDots(dc as Graphics.Dc, midY as Numeric) as Void {
-        var lit = (System.getTimer() / 1000) % WAIT_DOTS;
+    // Two low swells, the one behind a bit slower.
+    private function drawSea(dc as Graphics.Dc) as Void {
+        var colours = _model.night ? Screen.SEA_NIGHT : Screen.SEA;
+        var seconds = System.getTimer() / 1000;
         smooth(dc, true);
-        for (var i = 0; i < WAIT_DOTS; i++) {
-            dc.setColor(i == lit ? _white : _dark, Graphics.COLOR_TRANSPARENT);
-            dc.fillCircle(_cx + (i - (WAIT_DOTS - 1) / 2.0) * WAIT_DOTS_APART * _s, midY, WAIT_DOT * _s);
-        }
+        dc.setColor(colours[0], Graphics.COLOR_TRANSPARENT);
+        dc.fillPolygon(swell(SEA_TOP - 3, 4.1, 222, 2.6, 7 * seconds));
+        dc.setColor(colours[1], Graphics.COLOR_TRANSPARENT);
+        dc.fillPolygon(swell(SEA_TOP + 4, 3.7, 190, 0.4, 10 * seconds));
         smooth(dc, false);
+        _ground = colours[1];
+    }
+
+    // Water up to a swell around `middle`, `moved` to the left. It is two waves of different lengths, so that it doesn't
+    // look like a pattern: `length` and 5/8 of it. After five of the first both start over, so `moved` can stay small.
+    private function swell(middle as Numeric, high as Float, length as Number, start as Float, moved as Number) as Array<Graphics.Point2D> {
+        var points = [[_w, _h], [0, _h]] as Array<Graphics.Point2D>;
+        var turn = 2 * Math.PI / length;
+        moved %= 5 * length;
+        for (var i = 0; i <= SEA_STEPS; i++) {
+            var x = 218.0 * i / SEA_STEPS;
+            var a = turn * (x + moved);
+            points.add([x * _s, y(middle + high * (0.7 * Math.sin(a + start) + 0.3 * Math.sin(1.6 * a + 1.7 * start + 1)))]);
+        }
+        return points;
     }
 
     // ---- Helpers ----
