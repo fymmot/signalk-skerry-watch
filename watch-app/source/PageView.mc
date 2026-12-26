@@ -28,9 +28,9 @@ class PageView extends WatchUi.View {
     private var _red as Number = RED;
     private var _green as Number = GREEN;
     private var _blue as Number = Screen.BLUE;
-    // A value in an alarm zone: red, but at night and dimmed as bright as the others, as red would be the darkest.
+    // A value in an alarm zone: red, but at night as bright as the others, as red would be the darkest.
     private var _alarm as Number = RED;
-    // The boat on a map: white, darker on the dimmed anchor page.
+    // The boat on a map.
     private var _boat as Number = WHITE;
     // What is behind the strip at the bottom: black, or the sea.
     private var _ground as Number = BLACK;
@@ -80,6 +80,8 @@ class PageView extends WatchUi.View {
     private var _valueFonts as Array<Graphics.FontType> = [] as Array<Graphics.FontType>;
     private var _brightFonts as Array<Graphics.FontType> = [] as Array<Graphics.FontType>;
     private var _dimFonts as Array<Graphics.FontType> = [] as Array<Graphics.FontType>;
+    // The screen is dimmed (always on, AMOLED).
+    private var _dimmed as Boolean = false;
     // How far the dimmed screen has moved down, and the px it moves each minute.
     private var _dy as Number = 0;
     private const DIM_STEP as Number = 4;
@@ -268,43 +270,63 @@ class PageView extends WatchUi.View {
         _ground = BLACK;
     }
 
-    // The screen dimmed (always on, AMOLED): the pages as they are, in dark greys (reds at night) and
-    // thin digits, without the ring and the dots. The dial and the course show only their main values, as few
-    // pixels may be lit. Everything moves a few pixels each minute, so nothing burns into the screen.
+    // The screen dimmed (always on, AMOLED): the pages in their own colours, without the ring and the dots. Garmin limits
+    // how many pixels are lit, not how bright they are, so the dial and the course show only their main values, and
+    // pages of several values have thin digits (thinDigits). Everything moves a few pixels each minute, so nothing burns
+    // into the screen.
     private function setDimmed(low as Boolean) as Void {
+        _dimmed = low;
         _cx = _w / 2;
         _cy = _h / 2;
         _dy = 0;
         _first = low ? LARGE : HUGE;
-        _valueFonts = low ? _dimFonts : _brightFonts;
+        _valueFonts = _brightFonts;
         if (!low) {
             return;
         }
-        var colours = _model.night ? [0xAA0000, 0x6E0000, 0x3A0000] : [0x9A9A9A, 0x6E6E6E, 0x333333];
-        _white = colours[0];
-        _grey = colours[1];
-        _dark = colours[2];
-        _orange = _white;
-        _alarm = _white;
-        _value = _white;
-        _boat = _grey;
         var minute = System.getClockTime().min;
         _cx += ((minute % 5) - 2) * DIM_STEP;
         _dy = ((minute / 5) % 5 - 2) * DIM_STEP;
         _cy += _dy;
     }
 
-    // The apparent wind: its speed, over its angle when the page has that as a number.
-    private function drawDialDimmed(dc as Graphics.Dc, page as Protocol.Page, stale as Boolean) as Void {
-        if (!page.hasNumber(1)) {
-            drawOne(dc, page, stale, false);
+    // For several values: bold ones would light too much of a dimmed screen. With a value in a zone, whose label has a
+    // frame, they are a size smaller too: the watch turns the screen off when too much of it is lit.
+    private function thinDigits(page as Protocol.Page) as Void {
+        if (!_dimmed) {
             return;
         }
-        drawDivider(dc);
-        drawSlotLabel(dc, page, 0, _cx, 29);
-        drawLarge(dc, slotValue(page, 0, stale), page.units[0], 90.5, _first, false, slotColour(page, 0, _white));
-        drawLarge(dc, Protocol.splitAngle(slotValue(page, 1, stale))[0], page.units[1], 169, _first, false, slotColour(page, 1, _white));
-        drawSlotLabel(dc, page, 1, _cx, 190);
+        _valueFonts = _dimFonts;
+        for (var i = 0; i < page.labels.size(); i++) {
+            if (_model.levelAt(page.first + i) != 0) {
+                _first = MEDIUM;
+            }
+        }
+    }
+
+    // The dimmed wind dial: the bow, the apparent wind's speed and one wide arrow for where it comes from. The numbers
+    // the page has besides that are white, so that only the arrow has a colour, and make the speed and the arrow smaller.
+    private function drawDialDimmed(dc as Graphics.Dc, page as Protocol.Page, stale as Boolean) as Void {
+        smooth(dc, true);
+        dc.setColor(_white, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(pen(2.8));
+        dc.drawLine(_cx, y(7), _cx, y(20));
+        dc.setPenWidth(1);
+
+        var more = page.hasNumber(1) || page.hasNumber(2);
+        var angle = Protocol.splitAngle(slotValue(page, 1, stale));
+        if (angle[1] != null) {
+            var by = inset(angle[1] as Number, 14, 25);
+            dc.setColor(_orange, Graphics.COLOR_TRANSPARENT);
+            dc.fillPolygon(turned([[92, 11 + by], [126, 11 + by], [124, 22 + by], [109, (more ? 33 : 49) + by], [94, 22 + by]], angle[1] as Number));
+        }
+
+        // Higher up with more numbers, so that the arrow has room under them.
+        var down = more ? -4 : 14;
+        drawSlotLabel(dc, page, 0, _cx, 66 + down);
+        drawValue(dc, slotValue(page, 0, stale), page.units[0], _cx, 114 + down, more ? MEDIUM : LARGE, 118 * _s, slotColour(page, 0, _white));
+        drawDialNumbers(dc, page, stale, 142.5, 34.5, _white, _white);
+        smooth(dc, false);
     }
 
     // The next point and the distance to it.
@@ -334,14 +356,23 @@ class PageView extends WatchUi.View {
     // The colour of slot i's number: `usual`, or the one of the zone its value is in.
     private function slotColour(page as Protocol.Page, i as Number, usual as Number) as Number {
         var level = _model.levelAt(page.first + i);
+        if (level != 0 && _dimmed) {
+            // Red is too dark there. The label's frame says it.
+            return _white;
+        }
         return level == 0 ? usual : (level == Protocol.LEVEL_ALARM ? _alarm : _orange);
     }
 
     // Slot i's label. In a warning zone it has a frame, in an alarm zone it stands on a filled one, so the two differ
-    // without their colours too: at night both are red.
+    // without their colours too: at night both are red. A filled one lights too much of a dimmed screen, so there an
+    // alarm has a "!" in its frame.
     private function drawSlotLabel(dc as Graphics.Dc, page as Protocol.Page, i as Number, x as Numeric, baseline as Numeric) as Void {
         var level = _model.levelAt(page.first + i);
         var label = page.labels[i];
+        var filled = level == Protocol.LEVEL_ALARM && !_dimmed;
+        if (level == Protocol.LEVEL_ALARM && _dimmed) {
+            label = "! " + label;
+        }
         if (level == 0) {
             drawLabel(dc, label, x, baseline, _grey);
             return;
@@ -352,16 +383,16 @@ class PageView extends WatchUi.View {
         var h = 17 * _s;
         smooth(dc, true);
         // Black under a frame, over the lines of the dial's boat.
-        dc.setColor(level == Protocol.LEVEL_ALARM ? colour : BLACK, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(filled ? colour : BLACK, Graphics.COLOR_TRANSPARENT);
         dc.fillRoundedRectangle(x - w / 2, top, w, h, 4 * _s);
-        if (level == Protocol.LEVEL_WARNING) {
+        if (!filled) {
             dc.setColor(colour, Graphics.COLOR_TRANSPARENT);
-            dc.setPenWidth(pen(1.5));
+            dc.setPenWidth(pen(_dimmed ? 0.8 : 1.5));
             dc.drawRoundedRectangle(x - w / 2, top, w, h, 4 * _s);
             dc.setPenWidth(1);
         }
         smooth(dc, false);
-        drawLabel(dc, label, x, baseline, level == Protocol.LEVEL_ALARM ? BLACK : colour);
+        drawLabel(dc, label, x, baseline, filled ? BLACK : colour);
     }
 
     // Layout 1: one large value.
@@ -373,6 +404,7 @@ class PageView extends WatchUi.View {
     // Layout 2: two values, their labels at the rim and the values either side of a line. An arrow by the
     // lower label shows which way that value has gone over the last 10 minutes.
     private function drawTwo(dc as Graphics.Dc, page as Protocol.Page, stale as Boolean, ring as Boolean) as Void {
+        thinDigits(page);
         drawDivider(dc);
         drawSlotLabel(dc, page, 0, _cx, ring ? 32 : 29);
         drawLarge(dc, slotValue(page, 0, stale), page.units[0], 90.5, _first, ring, slotColour(page, 0, _white));
@@ -404,7 +436,7 @@ class PageView extends WatchUi.View {
     // reaches `half` px from its middle, and `arrow` px more on the left.
     private function besideBow(half as Numeric, arrow as Numeric) as Numeric {
         var bow = _bow;
-        if (bow == null || inset(bow, 18) == 0.0) {
+        if (bow == null || inset(bow, 18, 20) == 0.0) {
             return 0;
         }
         var off = rim(bow, 82)[0] - _cx;
@@ -419,6 +451,7 @@ class PageView extends WatchUi.View {
 
     // Layout 4: one large value on top, two small ones side by side below it.
     private function drawThree(dc as Graphics.Dc, page as Protocol.Page, stale as Boolean, ring as Boolean) as Void {
+        thinDigits(page);
         drawDivider(dc);
         dc.drawLine(_cx, y(120), _cx, y(180));
         drawSlotLabel(dc, page, 0, _cx, ring ? 32 : 29);
@@ -485,23 +518,31 @@ class PageView extends WatchUi.View {
         drawSlotLabel(dc, page, 0, _cx, 66 + down);
         drawValue(dc, slotValue(page, 0, stale), page.units[0], _cx, 114 + down, LARGE, 118 * _s, slotColour(page, 0, _white));
 
-        // Side by side, or one in the middle.
-        var off = showAngle && showTrue ? 32.4 : 0.0;
+        drawDialNumbers(dc, page, stale, 146.5, 32.4, _orange, _blue);
+        smooth(dc, false);
+    }
+
+    // The apparent angle and the true speed under the dial's large number, if the page has them as numbers: side by side,
+    // each `apart` from the middle, or one in the middle.
+    private function drawDialNumbers(dc as Graphics.Dc, page as Protocol.Page, stale as Boolean, baseline as Float, apart as Float,
+            angleColour as Number, trueColour as Number) as Void {
+        var showAngle = page.hasNumber(1);
+        var showTrue = page.hasNumber(2);
+        var off = showAngle && showTrue ? apart : 0.0;
         if (showAngle) {
             // "38° S": the marker already shows the side.
-            var text = angle[0];
+            var text = Protocol.splitAngle(slotValue(page, 1, stale))[0];
             var degree = text.find("°");
             if (degree != null) {
                 text = text.substring(0, degree + 1) as String;
             }
-            drawCell(dc, text, page.units[1], page, 1, 0, 146.5, off, _orange);
+            drawCell(dc, text, page.units[1], page, 1, 0, baseline, off, angleColour);
         }
         if (showTrue) {
             // The unit is the large value's, unless it differs.
             var unit = page.units[2];
-            drawCell(dc, slotValue(page, 2, stale), unit.equals(page.units[0]) ? "" : unit, page, 2, 1, 146.5, off, _blue);
+            drawCell(dc, slotValue(page, 2, stale), unit.equals(page.units[0]) ? "" : unit, page, 2, 1, baseline, off, trueColour);
         }
-        smooth(dc, false);
     }
 
     // The boat seen from above, bow up, behind the dial's one number: a line that stops over the digits and goes
@@ -529,7 +570,7 @@ class PageView extends WatchUi.View {
     // A white line across the rim, longer than the ticks and with a black edge against them and the sectors.
     private function drawTargetLine(dc as Graphics.Dc, degrees as Number) as Void {
         // Shorter near the strip, from the outside.
-        var from = inset(degrees, 18);
+        var from = inset(degrees, 18, 20);
         dc.setColor(BLACK, Graphics.COLOR_TRANSPARENT);
         dc.fillPolygon(turned([[105.6, from], [112.4, from], [112.4, 29], [105.6, 29]], degrees));
         dc.setColor(_white, Graphics.COLOR_TRANSPARENT);
@@ -537,7 +578,7 @@ class PageView extends WatchUi.View {
     }
 
     private function drawWindMarker(dc as Graphics.Dc, degrees as Number, letter as String, colour as Number) as Void {
-        var by = inset(degrees, 12);
+        var by = inset(degrees, 12, 20);
         dc.setColor(BLACK, Graphics.COLOR_TRANSPARENT);
         dc.fillPolygon(turned([[94.7, 8.4 + by], [123.3, 8.4 + by], [121.6, 26 + by], [109, 49.5 + by], [96.4, 26 + by]], degrees));
         dc.setColor(colour, Graphics.COLOR_TRANSPARENT);
@@ -1373,7 +1414,6 @@ class PageView extends WatchUi.View {
             var colour = night ? _red : _grey;
             var width = 3.0;
             if (low) {
-                colour = _dark;
                 width = 1.4;
             } else if (outside) {
                 colour = night ? _grey : _red;
@@ -1424,19 +1464,20 @@ class PageView extends WatchUi.View {
             }
             dc.setColor(_white, Graphics.COLOR_TRANSPARENT);
             dc.drawText(_cx, y(below ? 195 : 36) - ascent(dc, font), font, str(:outside), Graphics.TEXT_JUSTIFY_CENTER);
-        } else if (near) {
+        } else if (near && !low) {
             white = _orange;
         }
         var noted = !note.equals(Protocol.NO_VALUE) && !far[0].equals(Protocol.NO_VALUE) && !outside;
         var baseline = below ? (outside ? 172 : (noted ? 163 : 171)) : (outside ? 83 : (noted ? 90 : 86));
         // Below, the ring comes in at the height of the unit.
-        drawValue(dc, far[0], unit, _cx, baseline, LARGE, (below ? 104 : 118) * _s, white);
+        // Dimmed, "OUTSIDE" or a note leaves less to light for a long number.
+        drawValue(dc, far[0], unit, _cx, baseline, low && (outside || noted) && far[0].length() > 2 ? MEDIUM : LARGE, (below ? 104 : 118) * _s, white);
         if (!note.equals(Protocol.NO_VALUE)) {
             // By the number; under the anchor when there is none, or in the half without the red field.
             drawNote(dc, note, noted ? (below ? 181 : 45) : (below ? 63 : 165));
         }
 
-        drawAnchorMark(dc, _cy.toFloat(), low ? 0.8 : 1.0, low ? _grey : _white);
+        drawAnchorMark(dc, _cy.toFloat(), 1.0, _white);
         if (place != null) {
             // Without a heading, the bow towards the anchor: that is how a boat lies.
             var heading = _model.trueHeading();
@@ -1626,7 +1667,7 @@ class PageView extends WatchUi.View {
         if (heading != null) {
             _bow = heading - up;
             // Points out at the bearing, in two halves as it has a notch.
-            var down = inset(heading - up, 18);
+            var down = inset(heading - up, 18, 20);
             for (var i = 0; i < 2; i++) {
                 dc.setColor(i == 0 ? BLACK : _white, Graphics.COLOR_TRANSPARENT);
                 var by = i == 0 ? 2.5 : 0;
@@ -1650,7 +1691,7 @@ class PageView extends WatchUi.View {
             }
             var level = targets[i][1];
             var size = targetSize(level);
-            var c = rim(a, 100.5 - inset(a, 14));
+            var c = rim(a, 100.5 - inset(a, 14, 20));
             // A black edge, against a dot beside it.
             dc.setColor(BLACK, Graphics.COLOR_TRANSPARENT);
             dc.fillCircle(c[0], c[1], (size + 2) * _s);
@@ -1734,7 +1775,8 @@ class PageView extends WatchUi.View {
     private function drawLarge(dc as Graphics.Dc, text as String, unit as String, baseline as Numeric, first as Number, ring as Boolean, colour as Number) as Void {
         // The ring's marker reaches in to 91.
         var r = ring ? 90 : 107;
-        var at = first;
+        // A long number at the largest sizes lights too much of a dimmed screen.
+        var at = _dimmed && first < MEDIUM && numericPrefixLength(text) > 4 ? first + 1 : first;
         var room = 0;
         for (; at < VALUE_CAPS.size(); at++) {
             var top = chord(baseline - VALUE_CAPS[at], r);
@@ -1889,11 +1931,11 @@ class PageView extends WatchUi.View {
     private const STRIP_TOP as Number = 199;
     private const STRIP_MID as Float = 205.5;
 
-    // How far what stands on the rim at `degrees` moves in to clear the strip: `most` right above it, less to the
-    // sides, so that a marker glides past it.
-    private function inset(degrees as Number, most as Number) as Float {
+    // How far what stands on the rim at `degrees` moves in to clear the strip: `most` within `near` degrees of the
+    // bottom, less to the sides, so that a marker glides past it.
+    private function inset(degrees as Number, most as Number, near as Number) as Float {
         var off = ((degrees % 360 + 360) % 360 - 180).abs();
-        return off <= 20 ? most.toFloat() : (off >= 32 ? 0.0 : most * (32 - off) / 12.0);
+        return off <= near ? most.toFloat() : (off >= near + 12 ? 0.0 : most * (near + 12 - off) / 12.0);
     }
 
     // A mark that says whether it records, and beside it the one word that matters most now: that a sail isn't saved,
@@ -2085,7 +2127,7 @@ class PageView extends WatchUi.View {
         for (var i = 0; i < cells.size(); i++) {
             var x = two ? _cx + (i == 0 ? -46 : 46) * _s : _cx;
             drawLabel(dc, str(cells[i][0]), x, label, _grey);
-            drawValue(dc, cells[i][1], cells[i][2], x, value, MEDIUM, (two ? 80 : 150) * _s, _white);
+            drawValue(dc, cells[i][1], cells[i][2], x, value, _dimmed ? CELL : MEDIUM, (two ? 80 : 150) * _s, _white);
         }
     }
 

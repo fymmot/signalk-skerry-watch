@@ -6,7 +6,7 @@ import Toybox.WatchUi;
 // (fonts/, made by tools/graph-font.py).
 module Fonts {
 
-    // For values, largest first (PageView.VALUE_CAPS). Thin ones for the dimmed screen.
+    // For values, largest first (PageView.VALUE_CAPS). Thin ones for several on a dimmed screen.
     function valueFonts(w as Number, bold as Boolean) as Array<Graphics.FontType> {
         var ids = bold
             ? [Rez.Fonts.ValueHuge, Rez.Fonts.GraphValue, Rez.Fonts.GraphValueSmall, Rez.Fonts.ValueCell, Rez.Fonts.ValueTiny, Rez.Fonts.GraphNumber]

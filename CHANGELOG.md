@@ -4,6 +4,12 @@ All notable changes to this plugin. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- On watches with an always-on display, the dimmed pages are easier to read: white instead of dark grey, and bold where there
+  is one large value.
+- The dimmed wind dial shows where the apparent wind comes from, with an orange arrow.
+
 ## 0.1.1 (2026-12-26)
 
 - New logo: two low skerries on the horizon.

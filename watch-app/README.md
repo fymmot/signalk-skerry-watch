@@ -235,7 +235,7 @@ phone link (the first hello goes out a second after start). Click OK.
 **Values in a zone**
 
 - A number the sender marks is orange for a warning and red for an alarm. Its label also gets a frame for a warning and a
-  filled plate for an alarm, as night mode and the dimmed screen have no colours to tell them apart.
+  filled plate for an alarm (dimmed, a frame with a "!"), as night mode and the dimmed screen show both in one colour.
 - On the graph only the label is marked: the number keeps the curve's colour. The glance has no marks.
 - No buzz. Nothing is marked while the screen says "No data" or "No boat".
 
@@ -319,17 +319,19 @@ These need more than the 4S has:
   ask the phone or the boat for anything: it shows up to three values as they were when the app was last closed, with
   how long ago that was ("12 min ago"). They are the ones chosen in the plugin's web app, else the heading and the
   first page's first two values. A new choice shows once the app has been opened within reach of the boat and closed.
-- **Always on** (AMOLED screens). When the watch dims the screen, the app stays on it and draws the current page in dark grey (dark
-  red in night mode) with thin digits, without the compass ring. The wind dial shows only the apparent wind's
-  speed, and its angle if the page has that as a number, the course page only the next point and the distance, and the
-  anchor page the distance, the ring, the anchor and the boat. Garmin allows 10% of the pixels to be
-  lit, so values on a page of several are a size smaller. Everything moves up to 8 pixels, a step each
-  minute, against burn-in.
+- **Always on** (AMOLED screens). When the watch dims the screen, the app stays on it and draws the current page in its own
+  colours (red in night mode), without the compass ring. The wind dial shows only the apparent wind's speed and one wide orange
+  arrow for where it comes from, and in white the other numbers the page has. The course page shows only the next point and the
+  distance, and the anchor page the distance, the ring, the anchor and the boat. A value in a zone is white. Its
+  label has a frame, with a "!" in it for an alarm. Garmin allows 10% of the pixels to be lit, in any colour, and turns the screen
+  off above that. So pages of two or three values have thin digits, a size smaller, and long numbers and values in a zone
+  are smaller still. Everything moves up to 8 pixels, a step each minute, against burn-in.
 
 Whether the vívoactive 6 has a compass, for "Watch compass" mode, is still to be checked on the
 watch.
 
 ## Open items
 
-- Try the redrawn always-on screen on a real vívoactive 6.
+- Try the brighter always-on screen on a real vívoactive 6: that the watch keeps it on for 10 minutes, how it reads in
+  sunlight, and what it does to the battery.
 - Alarms come in a later version.

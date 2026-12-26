@@ -15,7 +15,7 @@ module Fonts {
         return f != null ? f : fallback;
     }
 
-    // For values, largest first (PageView.VALUE_CAPS). Thin ones for the dimmed screen.
+    // For values, largest first (PageView.VALUE_CAPS). Thin ones for several on a dimmed screen.
     function valueFonts(w as Number, bold as Boolean) as Array<Graphics.FontType> {
         return [font(120, bold, Graphics.FONT_NUMBER_HOT, w), font(96, bold, Graphics.FONT_NUMBER_MEDIUM, w),
             font(72, bold, Graphics.FONT_NUMBER_MILD, w), font(48, bold, Graphics.FONT_MEDIUM, w),

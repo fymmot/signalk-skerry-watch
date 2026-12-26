@@ -78,12 +78,15 @@ new look for a small and a large watch before building it.
   screen has.
 - Red is port and green is starboard. Orange marks the apparent wind and light blue the true wind. Orange and red also
   mark warnings and alarms.
-- Never let colour alone say something: night mode and the dimmed screen take it away. Zones also have a frame or a filled
+- Never let colour alone say something: night mode takes it away, and the dimmed screen makes it weak. Zones also have a frame or a filled
   plate, and AIS targets differ in size and shape.
 - The turn arrow is white until the turn is close, so that its colour means "soon".
 - Night mode is all red, with a muted green to starboard. Every new thing drawn needs its night colour in `setPalette`.
-- A dimmed screen may light at most 10% of its pixels. It has dark grey, thin digits and fewer things, and moves a little
-  each minute. A new page needs a dimmed version.
+- A dimmed screen may light at most 10% of its pixels. That is about how many, not how bright, so it has the page's own
+  colours but fewer things, and thin digits on a page of several values. It moves a little each minute. A new page needs a dimmed
+  version: measure its lit pixels with wide values such as `28.8`, and with alarms.
+- The dimmed wind dial has the apparent wind speed and one orange arrow. Its other numbers are white, so that only the arrow has a
+  colour.
 
 **All 56 watches**
 
