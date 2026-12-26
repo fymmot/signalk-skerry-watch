@@ -3,6 +3,8 @@
     <property id="boatName" type="string"></property>
     <!-- Compass ring around the screen edge: 0 off, 1 north up, 2 turned by the watch's compass. -->
     <property id="compassRing" type="number">0</property>
-    <!-- Night mode: the whole app in dim red. -->
+    <!-- Night mode, the whole app in dim red: 0 off, 1 on, 2 when it is dark. -->
+    <property id="night" type="number">0</property>
+    <!-- Night mode up to 0.1.1, which was only on or off. Model.loadSettings moves it over. -->
     <property id="nightMode" type="boolean">false</property>
 </properties>

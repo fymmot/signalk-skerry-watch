@@ -4,6 +4,10 @@ All notable changes to this plugin. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- Night mode has a third choice, **Auto**: the watch turns red when it gets dark where you are, and back at dawn.
+
 ## 0.1.1 (2026-12-26)
 
 - New logo: two low skerries on the horizon.

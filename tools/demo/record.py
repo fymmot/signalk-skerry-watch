@@ -242,7 +242,7 @@ def menu(type_):
     layout = simulated["layouts"][0]["menu2"]
     sizes = {f["name"]: f["size"] * simulated["ppi"] / 72 for f in simulated["fonts"][0]["fonts"] if "size" in f}
     strings = dict(re.findall(r'<string id="(\w+)">(.*?)</string>', (ROOT / "watch-app/resources/strings/strings.xml").read_text()))
-    item, title, toggle = layout["items"]["item"], layout["titleString"], layout["items"]["toggles"][1]
+    item, title = layout["items"]["item"], layout["titleString"]
     colour = f"#{item['textColor']}"
 
     def image(name, x, y):
@@ -255,7 +255,7 @@ def menu(type_):
         return type_.draw("system", words, x, middle + (0.928 - 1.172 / 2) * sizes[font], align, colour, sizes[font])
 
     out = ['<rect width="390" height="390" fill="#000"/>', text(strings["MenuTitle"], title["font"], title["x"], title["y"], 1)]
-    for i, (label, sub) in enumerate((("Record", None), ("RingSettingTitle", "RingOff"), ("NightMode", None))):
+    for i, (label, sub) in enumerate((("Record", None), ("RingSettingTitle", "RingOff"), ("NightMode", "NightOff"))):
         top = layout["title"]["height"] + i * item["height"]
         out.append(image(layout["themes"]["themes"][0]["filename"], 0, top))
         middle, apart = top + item["height"] / 2, 0
@@ -263,8 +263,6 @@ def menu(type_):
             apart = 1.172 / 2 * sizes[item["subLabelFont"]]
             out.append(text(strings[sub], item["subLabelFont"], item["xOffsetItem"], middle + 1.172 / 2 * sizes[item["labelFont"]], 2))
         out.append(text(strings[label], item["labelFont"], item["xOffsetItem"], middle - apart, 2))
-        if label == "NightMode":
-            out.append(image(toggle["disabledIconFile"], toggle["x"], top + toggle["y"]))
     return "".join(out)
 
 

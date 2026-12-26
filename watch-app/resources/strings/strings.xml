@@ -52,6 +52,11 @@
 
     <!-- Night mode: the whole app in dim red. A setting in the Garmin Connect app, and in the watch's menu. -->
     <string id="NightMode">Night mode</string>
+    <string id="NightOff">Off</string>
+    <string id="NightOn">On</string>
+    <string id="NightAuto">Auto</string>
+    <string id="NightAutoHint">On when it's dark</string>
+    <string id="NightNoPosition">Needs a GPS position</string>
     <string id="MenuTitle">Settings</string>
 
     <!-- Recording a sail: in the watch's menu, and the menu that ends it. -->

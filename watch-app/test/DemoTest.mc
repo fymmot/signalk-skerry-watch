@@ -67,16 +67,16 @@ function demoGraphEndsAtTheValueShown(logger as Logger) as Boolean {
 
 (:test)
 function demoSavesNothing(logger as Logger) as Boolean {
-    var night = Application.Properties.getValue("nightMode");
+    var night = Application.Properties.getValue("night");
     var ring = Application.Properties.getValue("compassRing");
     var spans = Application.Storage.getValue("spans");
     var m = new DemoTrip().model;
-    m.setNight(!m.night);
+    m.setNightMode(m.nightMode == m.NIGHT_ON ? m.NIGHT_OFF : m.NIGHT_ON);
     m.setRingMode(m.ringMode == m.RING_OFF ? m.RING_NORTH_UP : m.RING_OFF);
     m.nextPage();
     m.openGraph(1);
     Test.assert(m.changeSpan(1));
-    Test.assertEqual(Application.Properties.getValue("nightMode"), night);
+    Test.assertEqual(Application.Properties.getValue("night"), night);
     Test.assertEqual(Application.Properties.getValue("compassRing"), ring);
     var after = Application.Storage.getValue("spans");
     Test.assert(after == null ? spans == null : after.toString().equals(spans == null ? "" : spans.toString()));
