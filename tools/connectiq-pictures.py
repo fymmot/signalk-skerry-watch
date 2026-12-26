@@ -74,27 +74,11 @@ def screen(name, work, cx, cy, r):
         f'<image x="{cx - r}" y="{cy - r}" width="{2 * r}" height="{2 * r}" clip-path="url(#{clip})" href="{data_uri(path)}"/>')
 
 
-def in_grey(drawing):
-    """The watch in dark grey instead of its own blue, with the green button like the other one. Only here: the web app
-    shows its own colours."""
-    def grey(r, g, b):
-        light = round(0.9 * (0.3 * r + 0.59 * g + 0.11 * b))
-        return f"#{light:02x}{light + 2:02x}{light + 4:02x}" if b > r else None
-
-    for green, other in (("#4fc4a0", "#343d52"), ("#b8f2de", "#6f7a94")):
-        if green not in drawing:
-            sys.exit(f"The watch's green button has other colours than {green} now: see web/watchDrawing.ts.")
-        drawing = drawing.replace(green, other)
-    drawing = re.sub(r"#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})\b", lambda m: grey(*(int(c, 16) for c in m.groups())) or m[0], drawing)
-    return re.sub(r"rgb\((\d+) (\d+) (\d+)\)", lambda m: grey(*map(int, m.groups())) or m[0], drawing)
-
-
 def whole_watch(name, work, cx, cy, scale):
     """The demo's drawing of the watch, with its strap all the way to the edge of the picture."""
     drawing, radius = record.watch_drawing(work)
     fade = re.search(r'<linearGradient id="w-fade".*?</linearGradient>', drawing, re.S)[0]
     drawing = drawing.replace(fade, re.sub(r' stop-opacity="[\d.]+"', "", fade))
-    drawing = in_grey(drawing)
     return f'<g transform="translate({cx} {cy}) scale({scale}) translate(-200 -200)">{drawing}</g>' + screen(name, work, cx, cy, radius * scale)
 
 
