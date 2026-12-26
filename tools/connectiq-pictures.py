@@ -41,9 +41,9 @@ SCREENS = {**record.STILLS, "sail-numbers": ("Saved as a Garmin activity", 5)}
 CARDS = [
     (["Easy to read data"], None, [("two-values", 605, 635, 355)]),
     (["History for", "any value"], None, [("graph", 605, 635, 355)]),
+    (["Apparent and", "true wind"], None, [("wind-dial", 605, 635, 355)]),
     (["Customize your", "own pages"], None, "web app"),
     (["Record your sail"], "With wind, speed and depth from your boat", [("sail-track", 265, 505, 220), ("sail-numbers", 675, 695, 285)]),
-    (["Apparent and", "true wind"], None, [("wind-dial", 605, 635, 355)]),
 ]
 GAP = 10  # between two screens where one is over the other
 
