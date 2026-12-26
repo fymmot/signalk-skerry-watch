@@ -2,7 +2,7 @@
 
 `../connectiq-pictures.py` uses these. They aren't part of the plugin or the watch app.
 
-- `editor.png`: a page in the web app, in a light theme and a window 400 px wide, with the made-up boat in
+- `editor.png`: a page in the web app, in a dark theme and a window 400 px wide, with the made-up boat in
   `../web-dev.mjs`. It is cut out from the page's name down to the layouts, and saved 1140 x 1440 px.
 - `name.svg`: the logo over the name, in outlines, for the hero image.
 - `icon-square.svg`: the icon without round corners, for the cover image and the small icon.
