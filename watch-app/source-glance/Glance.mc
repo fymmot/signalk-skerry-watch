@@ -4,7 +4,7 @@ import Toybox.Lang;
 import Toybox.Time;
 import Toybox.WatchUi;
 
-// Skerry Watch in the watch's glance list: up to three values as they were when the app was last closed, the
+// Skerry in the watch's glance list: up to three values as they were when the app was last closed, the
 // first one large, and how long ago that was. A tap opens the app. The glance doesn't ask the phone or the
 // boat for anything, so it never shows the values as current.
 //

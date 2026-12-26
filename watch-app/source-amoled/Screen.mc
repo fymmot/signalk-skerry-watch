@@ -25,11 +25,9 @@ module Screen {
     const GRAPH_OTHER as Array<Number> = [0xFFFFFF, 0x6A6A6A, 0x262626] as Array<Number>;
     const GRAPH_NIGHT as Array<Number> = [0xFF5555, 0x5A1A16, 0x260B09] as Array<Number>;
 
-    // The waiting screen, in the app icon's colours: a depth line as it lights up, just after, and the rest of the
-    // time, and the skerries. The lines fade out over the words in this many steps.
-    const DEPTH_LINES as Array<Number> = [0xA9C6CA, 0x6A8F99, 0x35545F] as Array<Number>;
-    const LAND as Number = 0xF6EFE4;
-    const FADE_STEPS as Number = 12;
+    // The sea on the waiting screen: the swell behind, and the one in front.
+    const SEA as Array<Number> = [0x2C5085, 0x1E3557] as Array<Number>;
+    const SEA_NIGHT as Array<Number> = [0x550000, 0x2A0000] as Array<Number>;
 
     // The watch can dim the screen and keep the app on it.
     function dims() as Boolean {

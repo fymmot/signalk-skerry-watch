@@ -273,15 +273,30 @@ def png(svg, path, size):
     return path
 
 
+def in_grey(drawing):
+    """The watch in dark grey instead of its own blue, with the green button like the other one. The web app shows its
+    own colours."""
+    def grey(r, g, b):
+        light = round(0.9 * (0.3 * r + 0.59 * g + 0.11 * b))
+        return f"#{light:02x}{light + 2:02x}{light + 4:02x}" if b > r else None
+
+    for green, other in (("#4fc4a0", "#343d52"), ("#b8f2de", "#6f7a94")):
+        if green not in drawing:
+            sys.exit(f"The watch's green button has other colours than {green} now: see web/watchDrawing.ts.")
+        drawing = drawing.replace(green, other)
+    drawing = re.sub(r"#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})\b", lambda m: grey(*(int(c, 16) for c in m.groups())) or m[0], drawing)
+    return re.sub(r"rgb\((\d+) (\d+) (\d+)\)", lambda m: grey(*map(int, m.groups())) or m[0], drawing)
+
+
 def watch_drawing(work):
-    """The web app's drawing of the watch, its screen left empty, and the screen's radius in its units."""
+    """The web app's drawing of the watch in dark grey, its screen left empty, and the screen's radius in its units."""
     script = work / "watch.mjs"
     esbuild = ROOT / "node_modules/.bin/esbuild"
     subprocess.run([esbuild, ROOT / "web/watchDrawing.ts", "--format=esm", f"--outfile={script}", "--log-level=error"], check=True)
     svg = subprocess.run(["node", "--input-type=module", "-e", f"import {{ watchDrawing }} from '{script}'; process.stdout.write(watchDrawing('{WATCH}', 'w', true))"],
                          capture_output=True, text=True, check=True).stdout
     radius = 109 * float(re.search(r'scale\(([\d.]+)\)" clip-path', svg)[1])
-    return re.sub(r"^<svg.*?>", "", svg).removesuffix("</svg>"), radius
+    return in_grey(re.sub(r"^<svg.*?>", "", svg).removesuffix("</svg>")), radius
 
 
 def compose(frames, work):

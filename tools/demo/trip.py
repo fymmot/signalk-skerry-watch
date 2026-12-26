@@ -16,7 +16,6 @@ SAILED = 5220  # s: LEGS at 5.8 kn
 # of the screen each: "" for nothing yet, "menu" for the watch's menu (record.py draws it), "gps" while it waits for a
 # position, the seconds recorded, or "track" and "numbers" for the summary.
 SCREENS = [
-    ("Finds the boat by itself", None, {"steps": 10, "ms": 500}),  # one round of the depth lines, at their own speed
     ("Wind, apparent and true", WIND, {}),
     ("Speed and depth", SPEED, {"tap": (109, 152)}),
     ("Tap a value for its last hour", SPEED, {"graph": 1}),
@@ -227,7 +226,7 @@ def steps():
                 dist = 0.28 - 0.14 * share if "map" not in extra else 0.13 - 0.01 * share
             swing = 0.5 - 0.5 * math.cos(math.pi * share) if page == ANCHOR else None
             low = LOW[i * len(LOW) // count] if "low" in extra else None
-            message = "" if page is None else values(t, dist, swing, low)
+            message = values(t, dist, swing, low)
             ring = -1
             if "ring" in extra:
                 start, end = extra["ring"]
@@ -235,9 +234,9 @@ def steps():
             answer = history(hours) if hours and i >= loading else ""
             recording = extra["record"][i * len(extra["record"]) // count] if "record" in extra else ""
             tap = extra.get("tap") if i >= count - extra.get("held", 1) else None
-            out.append((caption, tap, [message, page or 0, "night" in extra, ring, "map" in extra, hours, answer, "", str(recording)], ms))
-            # The clock stands still while waiting and for a low battery, so that the screens after them don't change with them.
-            if low is None and page is not None:
+            out.append((caption, tap, [message, page, "night" in extra, ring, "map" in extra, hours, answer, "", str(recording)], ms))
+            # The clock stands still for a low battery, so that the screens after it don't change with it.
+            if low is None:
                 t += 0.5 * ms / STEP_MS
         # The recording leaves the clock as it was too.
         if "record" in extra:

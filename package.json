@@ -29,7 +29,7 @@
   "signalk-plugin-enabled-by-default": false,
   "signalk": {
     "displayName": "Skerry Watch",
-    "appIcon": "./assets/icon-signalk.png",
+    "appIcon": "./assets/icon-signalk-2.png",
     "screenshots": [
       "./assets/screenshots/watch.png",
       "./docs/editor.png",

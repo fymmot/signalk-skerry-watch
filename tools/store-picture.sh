@@ -11,12 +11,11 @@ svg="$(mktemp)"
 trap 'rm -f "$svg"' EXIT
 {
   echo '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="800">'
-  echo '<rect width="1280" height="800" fill="#1f4a58"/>'
+  echo '<rect width="1280" height="800" fill="#F6D7A0"/>'
   for i in "${!screens[@]}"; do
     x=$((70 + (i % 3) * (size + 75)))
     y=$((45 + (i / 3) * (size + 50)))
     r=$((size / 2))
-    echo "<circle cx=\"$((x + r))\" cy=\"$((y + r))\" r=\"$((r + 9))\" fill=\"#12303a\"/>"
     echo "<clipPath id=\"c$i\"><circle cx=\"$((x + r))\" cy=\"$((y + r))\" r=\"$r\"/></clipPath>"
     echo "<image x=\"$((x + r - watch / 2))\" y=\"$((y + r - watch / 2))\" width=\"$watch\" height=\"$watch\" clip-path=\"url(#c$i)\" xlink:href=\"data:image/png;base64,$(base64 < "docs/screens/${screens[$i]}.png" | tr -d '\n')\"/>"
   done

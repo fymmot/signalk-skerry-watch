@@ -24,11 +24,9 @@ module Screen {
     const GRAPH_OTHER as Array<Number> = [0xFFFFFF, 0x555555, 0x555555] as Array<Number>;
     const GRAPH_NIGHT as Array<Number> = [0xFF5555, 0x550000, 0x550000] as Array<Number>;
 
-    // The waiting screen, near the app icon's colours: a depth line as it lights up, just after, and the rest of the
-    // time, and the skerries. The lines end over the words without fading.
-    const DEPTH_LINES as Array<Number> = [0xAAFFFF, 0x55AAAA, 0x005555] as Array<Number>;
-    const LAND as Number = 0xFFFFFF;
-    const FADE_STEPS as Number = 1;
+    // The sea on the waiting screen: the swell behind, and the one in front. There is only one dark red.
+    const SEA as Array<Number> = [0x0055AA, 0x000055] as Array<Number>;
+    const SEA_NIGHT as Array<Number> = [0x550000, 0x550000] as Array<Number>;
 
     // These have no dimmed display mode for apps.
     function dims() as Boolean {

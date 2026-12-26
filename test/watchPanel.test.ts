@@ -23,10 +23,10 @@ describe('watch panel', () => {
   })
 
   it('has an empty state, with the boat name escaped', () => {
-    expect(text(status())).toContain('No watch connected Open Skerry Watch on the watch, and it finds “Al&lt;b&gt;”.')
+    expect(text(status())).toContain('No watch connected Open Skerry on the watch, and it finds “Al&lt;b&gt;”.')
     expect(watchPanel(status())).toContain('Al&lt;b&gt;')
     const seen = status({ lastWatch: { model: 'vivoactive4s', appVersion: null, seenAt: now - 60_000, ended: 'closed' } })
-    expect(text(seen)).toContain('Last seen 11:48 Open Skerry Watch on the watch. Watch vívoactive 4S Ended App closed')
+    expect(text(seen)).toContain('Last seen 11:48 Open Skerry on the watch. Watch vívoactive 4S Ended App closed')
     expect(text(status({ state: 'failed', message: 'No adapter' }))).toContain('Bluetooth isn’t working No adapter.')
     expect(watchAnnouncement(seen)).toBe('No watch connected')
     expect(text(null)).toContain('No answer from the server')

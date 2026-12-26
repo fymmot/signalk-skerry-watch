@@ -61,7 +61,10 @@ new look for a small and a large watch before building it.
 - The course page shows the next turn: no warning for being off the route, no laylines. The route map shows only the
   planned route, and no line from the boat, as the watch doesn't know where land is.
 - The anchor page only shows the anchor. The alarm is the anchor plugin's, and the watch just buzzes with it.
-- The skerries and depth lines are for the waiting screen, the icon and the store pictures, not for pages with values.
+- The waiting screen is text with three dots above it that light up one at a time. It has no picture.
+- The icon is two low skerries over the horizon, with two lines in the water. Use it once in a picture, and small. Never blow it
+  up or use its parts as decoration.
+- The gold sky and the blue swell are only for the store pictures, not for the app.
 
 **Type**
 
@@ -125,4 +128,5 @@ new look for a small and a large watch before building it.
   details in `docs/`. The Signal K App Store shows it too, so use plain Markdown without HTML, and full
   addresses in links to other files.
 - Add what users will notice to `CHANGELOG.md`.
-- The watch app is called Skerry Watch. Call the app on the phone "the phone app".
+- The project, the plugin and the store listing are called Skerry Watch. On the watch itself the app is called just Skerry, so
+  write "Open Skerry on the watch". Call the app on the phone "the phone app".

@@ -1,5 +1,5 @@
 <strings>
-    <string id="AppName" scope="glance">Skerry Watch</string>
+    <string id="AppName" scope="glance">Skerry</string>
     <!-- Sent in the hello; shown as the connected watch. Never contains "|". -->
     <string id="DeviceModel">unknown</string>
 
@@ -9,13 +9,13 @@
     <string id="EmptyHint">Add pages in the Skerry Watch web app in Signal K</string>
     <string id="UpdateTitle">Update needed</string>
     <!-- One of these, by which side is behind. -->
-    <string id="UpdateWatchHint">Update Skerry Watch on this watch</string>
+    <string id="UpdateWatchHint">Update Skerry on this watch</string>
     <string id="UpdatePluginHint">Update the Skerry Watch plugin in Signal K</string>
     <string id="UpdatePhoneHint">Update the boat app on your phone</string>
     <string id="UnreadableTitle">Can't show this page</string>
     <string id="UnreadableHint">Check it in the Skerry Watch web app in Signal K</string>
     <!-- A kind of page that came after this version of the app. -->
-    <string id="NewerPageHint">Update Skerry Watch on this watch to see it</string>
+    <string id="NewerPageHint">Update Skerry on this watch to see it</string>
     <string id="NoData">No data</string>
     <string id="NoBoat">No boat</string>
     <!-- The course page. -->
