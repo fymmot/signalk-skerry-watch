@@ -4,11 +4,12 @@
     python3 tools/connectiq-pictures.py
 
 The watch's screens are cut out of docs/demo.mp4, so make that first if the app's look has changed (tools/demo/record.py).
-connectiq/README.md says where the chart and the picture of the web app come from. Needs rsvg-convert and ffmpeg, the
+connectiq/README.md says where the lettering and the picture of the web app come from. Needs rsvg-convert and ffmpeg, the
 project's npm packages, and the Connect IQ SDK's fonts.
 """
 
 import base64
+import math
 import os
 import re
 import subprocess
@@ -24,14 +25,19 @@ import trip
 ROOT = record.ROOT
 HERE = Path(__file__).resolve().parent / "connectiq"
 OUT = ROOT / "watch-app/store"
-SEA, PAPER = "#1f4a58", "#f6efe4"
+GOLD, NAVY, BLUE = "#F6D7A0", "#1E3557", "#2C5085"
 CARD = 1000
+
+# The sea: two low swells, blue behind navy. Each is two waves of different lengths, so that it never looks like a
+# pattern: how far under the horizon it lies, how high it is, where it starts and how long it is. In a screen image's px.
+SWELLS = [(BLUE, -9, 12.1, 2.6, 748.8), (NAVY, 13, 11, 0.4, 640)]
+HORIZON = 520
 
 # The screens from the demo: file name -> the caption in trip.py, and which of its steps.
 SCREENS = {**record.STILLS, "sail-numbers": ("Saved as a Garmin activity", 5)}
 
 # The screen images: the lines of the title, the line under it if there is one, and what to show: the web app, or watch
-# screens (a name in SCREENS, its middle and its radius). One chart runs through all of them, so their order can change.
+# screens (a name in SCREENS, its middle and its radius). One sea runs through all of them, so their order can change.
 CARDS = [
     (["Easy to read data"], None, [("two-values", 605, 635, 355)]),
     (["History for", "any value"], None, [("graph", 605, 635, 355)]),
@@ -69,13 +75,16 @@ def screen(name, work, cx, cy, r):
 
 
 def in_grey(drawing):
-    """The watch in dark grey instead of its own blue, all but the green button. Only here: the web app shows its own colours."""
+    """The watch in dark grey instead of its own blue, with the green button like the other one. Only here: the web app
+    shows its own colours."""
     def grey(r, g, b):
-        if g > max(r, b):
-            return None
         light = round(0.9 * (0.3 * r + 0.59 * g + 0.11 * b))
         return f"#{light:02x}{light + 2:02x}{light + 4:02x}" if b > r else None
 
+    for green, other in (("#4fc4a0", "#343d52"), ("#b8f2de", "#6f7a94")):
+        if green not in drawing:
+            sys.exit(f"The watch's green button has other colours than {green} now: see web/watchDrawing.ts.")
+        drawing = drawing.replace(green, other)
     drawing = re.sub(r"#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})\b", lambda m: grey(*(int(c, 16) for c in m.groups())) or m[0], drawing)
     return re.sub(r"rgb\((\d+) (\d+) (\d+)\)", lambda m: grey(*map(int, m.groups())) or m[0], drawing)
 
@@ -89,17 +98,32 @@ def whole_watch(name, work, cx, cy, scale):
     return f'<g transform="translate({cx} {cy}) scale({scale}) translate(-200 -200)">{drawing}</g>' + screen(name, work, cx, cy, radius * scale)
 
 
-def text(x, y, words, size, fill=PAPER, weight=400, anchor="start", family="Roboto Condensed"):
+def text(x, y, words, size, fill=NAVY, weight=400, anchor="start", family="Roboto Condensed"):
     return f'<text x="{x}" y="{y}" font-family="{family}" font-weight="{weight}" font-size="{size}" fill="{fill}" text-anchor="{anchor}">{escape(words)}</text>'
 
 
 def title(x, y, words, size):
-    return text(x, y, words, size, weight=600, family="Fraunces")
+    return text(x, y, words, size, family="Skerry Titles")
 
 
-def chart(name, x=0):
-    """The sea chart behind a picture, moved x px to the left."""
-    return f'<g transform="translate({-x} 0)">{(HERE / name).read_text()}</g>'
+def swell(width, height, horizon, x, colour, under, high, start, length):
+    """One swell, down to the picture's bottom edge. The picture begins x px into the sea."""
+    waves = ((0.7 * high, 2 * math.pi / length, start), (0.3 * high, 2 * math.pi / (length * 0.618), 1.7 * start + 1))
+    step = length / 10
+    points = []
+    for i in range(int(width / step) + 2):
+        at = i * step + x
+        y = horizon + under + sum(a * math.sin(k * at + p) for a, k, p in waves)
+        slope = sum(a * k * math.cos(k * at + p) for a, k, p in waves)
+        points.append((i * step, y, slope * step / 3))
+    curve = "".join(
+        f"C{x0 + step / 3:.1f} {y0 + s0:.1f} {x1 - step / 3:.1f} {y1 - s1:.1f} {x1:.1f} {y1:.1f}"
+        for (x0, y0, s0), (x1, y1, s1) in zip(points, points[1:]))
+    return f'<path fill="{colour}" d="M0 {points[0][1]:.1f}{curve}V{height}H0Z"/>'
+
+
+def sea(width, height, horizon, x=0):
+    return "".join(swell(width, height, horizon, x, *s) for s in SWELLS)
 
 
 def web_app():
@@ -109,25 +133,26 @@ def web_app():
         f'<image x="380" y="290" width="570" height="720" clip-path="url(#page)" href="{data_uri(HERE / "editor.png")}"/>')
 
 
-def screens(shown, work):
-    """Watch screens, the later ones over the earlier, with a gap in the background's colour between them."""
+def screens(shown, work, behind):
+    """Watch screens, the later ones over the earlier, with a gap between them where [behind] shows."""
     return "".join(
-        (f'<circle cx="{cx}" cy="{cy}" r="{r + GAP}" fill="{SEA}"/>' if i else "") + screen(name, work, cx, cy, r)
+        (f'<clipPath id="gap-{i}"><circle cx="{cx}" cy="{cy}" r="{r + GAP}"/></clipPath><g clip-path="url(#gap-{i})">{behind}</g>' if i else "")
+        + screen(name, work, cx, cy, r)
         for i, (name, cx, cy, r) in enumerate(shown))
 
 
 def svg(width, height, body):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {width} {height}">'
-            f'<rect width="{width}" height="{height}" fill="{SEA}"/>{body}</svg>').replace(' href="data:', ' xlink:href="data:')
+            f'<rect width="{width}" height="{height}" fill="{GOLD}"/>{body}</svg>').replace(' href="data:', ' xlink:href="data:')
 
 
 def fonts(work):
-    """Lets rsvg-convert find the fonts, which aren't installed on the computer: the SDK's Roboto Condensed, and Fraunces."""
+    """Lets rsvg-convert find the fonts, which aren't installed on the computer: the SDK's Roboto Condensed, and the titles'."""
     folder = work / "fonts"
     folder.mkdir()
     for weight in ("Bold", "Regular"):
         (folder / f"{weight}.ttf").symlink_to(record.GARMIN / f"Fonts/RobotoCondensed-{weight}.ttf")
-    (folder / "Fraunces.ttf").symlink_to(record.ROOT / "public/fonts/fraunces-semibold.ttf")
+    (folder / "titles.ttf").symlink_to(HERE / "title-font.ttf")
     (work / "fonts.conf").write_text(f"<fontconfig><dir>{folder}</dir><cachedir>{work}/cache</cachedir></fontconfig>")
     return {**os.environ, "PANGOCAIRO_BACKEND": "fc", "FONTCONFIG_FILE": str(work / "fonts.conf")}
 
@@ -161,21 +186,22 @@ def main():
     with tempfile.TemporaryDirectory() as folder:
         work = Path(folder)
         env = fonts(work)
-        # The icon without its round corners, as the store crops the picture to a circle itself.
-        icon = (ROOT / "assets/icon.svg").read_text().replace(' clip-path="url(#tile)"', "")
-        draw(re.sub(r'width="128" height="128">', ">", icon, count=1), OUT / "cover.png", 500, 500, 300, work, env)
-        draw(re.sub(r'width="128" height="128">', ">", icon, count=1), OUT / "icon-128.png", 128, 128, 300, work, env)
+        # Without round corners, as the store crops the picture to a circle itself.
+        icon = (HERE / "icon-square.svg").read_text()
+        draw(icon, OUT / "cover.png", 500, 500, 300, work, env)
+        draw(icon, OUT / "icon-128.png", 128, 128, 300, work, env)
         for i, (lines, under, show) in enumerate(CARDS):
-            body = chart("chart.svg", i * CARD)
-            body += web_app() if show == "web app" else screens(show, work)
-            body += "".join(title(60, 126 + 104 * n, line, 104) for n, line in enumerate(lines))
+            water = sea(CARD, CARD, HORIZON, i * CARD)
+            body = water + (web_app() if show == "web app" else screens(show, work, f'<rect width="{CARD}" height="{CARD}" fill="{GOLD}"/>{water}'))
+            body += "".join(title(56, 122 + 98 * n, line, 88) for n, line in enumerate(lines))
             if under:
-                body += text(64, 106 + 104 * len(lines), under, 50)
+                body += text(60, 96 + 98 * len(lines), under, 50)
             draw(svg(CARD, CARD, body), OUT / f"screen-{i + 1}.jpg", CARD, CARD, 150, work, env)
+        name = re.sub(r"<svg [^>]*>|</svg>", "", (HERE / "name.svg").read_text())
         hero = (
-            chart("chart-hero.svg") + whole_watch("wind-dial", work, 1130, 360, 1.86)
-            + title(90, 263, "Skerry Watch", 98) + text(92, 350, "Your boat’s data", 54) + text(92, 414, "on your wrist", 54)
-            + text(92, 515, "Needs a Signal K server with Bluetooth", 40, weight=700))
+            sea(1440, 720, 468) + whole_watch("wind-dial", work, 1130, 360, 1.86)
+            + f'<g transform="translate(90 80)">{name}</g>' + text(92, 374, "Your boat’s data on your wrist", 54)
+            + text(92, 612, "Needs a Signal K server with Bluetooth", 40, fill=GOLD, weight=700))
         draw(svg(1440, 720, hero), OUT / "hero.jpg", 1440, 720, 2000, work, env)
 
 

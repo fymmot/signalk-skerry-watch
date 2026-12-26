@@ -1,14 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40">
-  <clipPath id="tile"><rect width="40" height="40" rx="9"/></clipPath>
-  <g clip-path="url(#tile)">
-    <rect width="40" height="40" fill="#ffffff"/>
-    <!-- icon.svg on whole pixels at 40 px, in two of the 64 colours. -->
-    <g fill="#000000">
-      <path d="M8 18h24v4H8zM18 8h4v24h-4z"/>
-      <circle cx="10" cy="10" r="3"/>
-      <circle cx="30" cy="10" r="3"/>
-      <circle cx="30" cy="30" r="3"/>
-      <circle cx="10" cy="30" r="3"/>
-    </g>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- launcher.svg in two of the 64 colours. The sky is white, not yellow: yellow with blue looks like a flag. -->
+  <path fill="#FFFFFF" d="M0.56 140A128 128 0 1 1 255.44 140Z"/>
+  <path fill="#0055AA" d="M23.5 128C33.84 127.03 42.88 115.08 58.38 112.5C67.43 111.04 76.47 112.17 81.64 117.99C84.87 121.86 86.16 126.39 88.1 128ZM99.5 128C121.08 125.72 139.97 97.6 172.35 91.52C191.23 88.1 210.12 90.76 220.91 104.44C227.65 113.56 230.35 124.2 234.4 128ZM0.47 139A128 128 0 0 0 255.53 139Z"/>
+  <path fill="#FFFFFF" d="M67.76 154H188.24A6 6 0 0 1 188.24 166H67.76A6 6 0 0 1 67.76 154ZM111.92 180H144.08A6 6 0 0 1 144.08 192H111.92A6 6 0 0 1 111.92 180Z"/>
 </svg>

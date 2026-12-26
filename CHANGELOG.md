@@ -6,7 +6,8 @@ All notable changes to this plugin. The format follows
 
 ## Unreleased
 
-- New icon: the chart symbol for a rock awash.
+- New icon: two low skerries on the horizon.
+- The web app has new colours, navy and gold.
 - On the watch, the app is now called just Skerry.
 - While the watch looks for your boat, it shows only text and three moving dots.
 

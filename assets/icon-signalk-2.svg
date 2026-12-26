@@ -1,25 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <!-- icon.svg on a watch, for Signal K's list of apps, where the icon has to say that this is for a watch. -->
-  <clipPath id="face"><rect width="128" height="128" rx="28"/></clipPath>
-  <clipPath id="tile"><rect width="128" height="128" rx="29"/></clipPath>
-  <g clip-path="url(#face)">
-    <rect width="128" height="128" fill="#f6efe4"/>
-    <path d="M34 64L40 -4H88L94 64L88 132H40Z" fill="#3b6473"/>
-    <g fill="#163742">
-      <rect x="107.5" y="57.5" width="8" height="13" rx="3" transform="rotate(-24 64 64)"/>
-      <rect x="107.5" y="57.5" width="8" height="13" rx="3" transform="rotate(24 64 64)"/>
-      <circle cx="64" cy="64" r="49"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="128" height="128">
+  <!-- The icon on a watch, for Signal K's list of apps, where it has to say that this is for a watch. -->
+  <clipPath id="tile"><rect width="256" height="256" rx="58"/></clipPath>
+  <g clip-path="url(#tile)">
+    <rect width="256" height="256" fill="#F6EFE4"/>
+    <path d="M66 128L78 -8H178L190 128L178 264H78Z" fill="#2C5085"/>
+    <g fill="#1E3557">
+      <rect x="216" y="115" width="17" height="26" rx="6" transform="rotate(-24 128 128)"/>
+      <rect x="216" y="115" width="17" height="26" rx="6" transform="rotate(24 128 128)"/>
+      <circle cx="128" cy="128" r="100"/>
     </g>
-    <circle cx="64" cy="64" r="44" fill="#000000"/>
-    <g transform="translate(34 34) scale(0.46875)" clip-path="url(#tile)">
-      <rect width="128" height="128" fill="#eee2cc"/>
-      <g fill="#1d1d1b">
-      <path d="M25 57.565h78v12.87H25zM57.565 25h12.87v78h-12.87z"/>
-      <circle cx="32.293" cy="32.293" r="8.697"/>
-      <circle cx="95.707" cy="32.293" r="8.697"/>
-      <circle cx="95.707" cy="95.707" r="8.697"/>
-      <circle cx="32.293" cy="95.707" r="8.697"/>
-    </g>
+    <circle cx="128" cy="128" r="89" fill="#000000"/>
+    <g transform="translate(46 46) scale(.640625)">
+      <path fill="#F6D7A0" d="M0.56 140A128 128 0 1 1 255.44 140Z"/>
+      <path fill="#2C5085" d="M23.5 128C33.84 127.03 42.88 115.08 58.38 112.5C67.43 111.04 76.47 112.17 81.64 117.99C84.87 121.86 86.16 126.39 88.1 128ZM99.5 128C121.08 125.72 139.97 97.6 172.35 91.52C191.23 88.1 210.12 90.76 220.91 104.44C227.65 113.56 230.35 124.2 234.4 128ZM0.47 139A128 128 0 0 0 255.53 139Z"/>
+      <path fill="#F6D7A0" d="M67.76 154H188.24A6 6 0 0 1 188.24 166H67.76A6 6 0 0 1 67.76 154ZM111.92 180H144.08A6 6 0 0 1 144.08 192H111.92A6 6 0 0 1 111.92 180Z"/>
     </g>
   </g>
 </svg>

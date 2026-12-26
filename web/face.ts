@@ -409,8 +409,8 @@ export function aisSvg(show: AisShow, size: number, label: string | null): strin
   )
 }
 
-/** The app's icon, small: the one in public/icon.svg, which the watch puts next to the glance. */
-const glanceIcon = '<image href="icon.svg" x="28" y="42" width="54" height="54"/>'
+/** The app's icon, which the watch puts next to the glance: a copy of watch-app/icons/launcher.svg. */
+const glanceIcon = '<image href="icon-watch.svg" x="28" y="42" width="54" height="54"/>'
 
 /**
  * The glance on the vívoactive 6's 390 px wide screen, as Glance.mc draws it: how old the values are, the first of

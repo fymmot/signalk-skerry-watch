@@ -27,7 +27,7 @@ mkdirSync(dirname(join(root, 'public', appIcon)), { recursive: true })
 copyFileSync(join(root, appIcon), join(root, 'public', appIcon))
 
 let html = readFileSync(join(root, 'web/index.html'), 'utf8')
-for (const file of ['app.js', 'app.css', 'icon.svg']) {
+for (const file of ['app.js', 'app.css', 'logo.svg', 'favicon.svg']) {
   const version = createHash('sha256').update(readFileSync(join(root, 'public', file))).digest('hex').slice(0, 8)
   if (!html.includes(`"${file}"`)) throw new Error(`web/index.html doesn't use ${file}`)
   html = html.replaceAll(`"${file}"`, `"${file}?v=${version}"`)

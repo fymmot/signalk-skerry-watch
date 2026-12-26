@@ -60,7 +60,7 @@ Updates and the phone link find the watch app by this id. Never change it.
 | `resources/` | Strings. |
 | `devices/` | For each watch, the model it sends in the hello. |
 | `fonts/` | The app's own fonts for each screen width, made from Roboto Condensed (Apache License 2.0) by `../tools/graph-font.py`. |
-| `icons/` | The launcher icon in each size. The 30 and 40 pixel ones are for watches with 64 colours, and come from `launcher-64-colours.svg`, in black and white on whole pixels; the others come from `../assets/icon.svg`. The mark is the chart symbol for a rock awash. Keep it upright and without a ring around it. After a change, make the PNGs again with `rsvg-convert`. Signal K's list of apps has its own, `../assets/icon-signalk-2.png` from `icon-signalk-2.svg`, with the same picture on a watch. Give it a new name when it changes: browsers keep the old one. |
+| `icons/` | The launcher icon in each size, made with `rsvg-convert` from the SVGs there: `launcher.svg`, and for the watches with 64 colours `launcher-64-colours-small.svg` at 30 px and `launcher-64-colours.svg` at 40 px. After a change, make the PNGs again. The same picture as a tile is `../assets/icon.svg`. The web app has a simpler one for its tab, `../public/favicon.svg`, and its picture of the glance has a copy of `launcher.svg`, `../public/icon-watch.svg`. Signal K's list of apps has its own, `../assets/icon-signalk-2.png` from `icon-signalk-2.svg`, with the same picture on a watch. Give it a new name when it changes after a release: browsers keep the old one. |
 
 ## Watches
 
