@@ -127,4 +127,5 @@ new look for a small and a large watch before building it.
   details in `docs/`. The Signal K App Store shows it too, so use plain Markdown without HTML, and full
   addresses in links to other files.
 - Add what users will notice to `CHANGELOG.md`.
-- The watch app is called Skerry Watch. Call the app on the phone "the phone app".
+- The project, the plugin and the store listing are called Skerry Watch. On the watch itself the app is called just Skerry, so
+  write "Open Skerry on the watch". Call the app on the phone "the phone app".

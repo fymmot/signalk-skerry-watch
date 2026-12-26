@@ -126,7 +126,7 @@ A quatix uses the same file as the watch it's built on:
 
 ### 3. Connect
 
-Open **Skerry Watch** on the watch while you're close to the server. It finds your boat and shows a few pages to start
+Open **Skerry** on the watch while you're close to the server. It finds your boat and shows a few pages to start
 with, based on the data your server has. Change them in the web app whenever you like.
 
 The plugin and the watch app don't have to be the same version. Update them when you can, as some new features need both.
@@ -262,7 +262,7 @@ sudo systemctl restart signalk
 
 - Move close to the server and open the app again.
 - Close the app on any other watch that may be connected.
-- In the Garmin Connect app on your phone, open the settings for Skerry Watch and clear **Boat**. The watch then connects
+- In the Garmin Connect app on your phone, open the settings for Skerry and clear **Boat**. The watch then connects
   to the first boat it finds.
 - Make the server announce itself more often. Add this to `/etc/bluetooth/main.conf`, then restart the server:
 

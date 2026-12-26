@@ -138,7 +138,7 @@ function empty(s: WatchStatus): string {
         ? `${s.message ?? 'Check the Bluetooth adapter'}.`
         : s.state === 'starting'
           ? 'Bluetooth is starting…'
-          : `Open Skerry Watch on the watch${last ? '' : `, and it finds “${s.boatName}”`}.`
+          : `Open Skerry on the watch${last ? '' : `, and it finds “${s.boatName}”`}.`
   const facts = last ? `<dl>${fact('Watch', modelName(last.model))}${last.ended ? fact('Ended', ENDED[last.ended]) : ''}</dl>` : ''
   return (
     `<article class="watch none">${watchDrawing(last?.model ?? '', 'w0', false)}<div class="watch-text"><h2>${heading(s)}</h2>` +

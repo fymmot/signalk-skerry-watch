@@ -19,7 +19,7 @@ new features need both.
 
 1. Connect the watch to a computer with its USB cable. On a Mac you need a program that can open MTP devices.
 2. Copy the file for your watch to its `GARMIN/APPS` folder.
-3. Disconnect the watch. **Skerry Watch** is now in its list of apps.
+3. Disconnect the watch. **Skerry** is now in its list of apps.
 
 ## App id
 
@@ -315,7 +315,7 @@ phone link (the first hello goes out a second after start). Click OK.
 
 These need more than the 4S has:
 
-- **Glance** (all watches but the 4S). Skerry Watch shows in the watch's glance list; a tap opens the app. The glance doesn't
+- **Glance** (all watches but the 4S). Skerry shows in the watch's glance list; a tap opens the app. The glance doesn't
   ask the phone or the boat for anything: it shows up to three values as they were when the app was last closed, with
   how long ago that was ("12 min ago"). They are the ones chosen in the plugin's web app, else the heading and the
   first page's first two values. A new choice shows once the app has been opened within reach of the boat and closed.
