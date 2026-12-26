@@ -1,6 +1,6 @@
 {
   "name": "signalk-skerry-watch",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "See your boat's Signal K data on a Garmin watch, over Bluetooth",
   "license": "MIT",
   "author": "fymmot",

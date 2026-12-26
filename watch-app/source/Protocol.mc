@@ -184,7 +184,7 @@ module Protocol {
     const ANCHOR_OUTSIDE = 3;
 
     // The version of this app, the same as in the plugin's package.json (test/version.test.ts checks it).
-    const APP_VERSION = "0.1.0";
+    const APP_VERSION = "0.1.1";
 
     // ---- From the watch ----
 

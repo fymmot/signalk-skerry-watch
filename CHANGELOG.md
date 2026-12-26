@@ -4,12 +4,14 @@ All notable changes to this plugin. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 0.1.1 (2026-12-26)
 
-- New icon: two low skerries on the horizon.
+- New logo: two low skerries on the horizon.
 - The web app has new colours, navy and gold.
 - On the watch, the app is now called just Skerry.
-- While the watch looks for your boat, it shows only text over a slow swell.
+- While the watch looks for your boat, a slow swell moves under the text.
+
+The plugin and the watch app work together with version 0.1.0 of each other, so you can update them in any order.
 
 ## 0.1.0 (2026-12-24)
 
