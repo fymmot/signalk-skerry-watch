@@ -243,6 +243,7 @@ class Session {
             link.tick();
         }
         if (model != null) {
+            model.tickNight();
             model.canAskHistory = (ble != null && ble.isActive()) || (link != null && link.canAskHistory());
             var recorder = model.recorder;
             if (recorder != null) {
@@ -254,6 +255,9 @@ class Session {
         }
         // The boat was found: its own values take over, once no menu is in the way.
         var demo = _demo;
+        if (demo != null) {
+            demo.model.tickNight();
+        }
         if (demo != null && !demo.model.covered && model != null && !model.waiting()) {
             stopDemo();
         }

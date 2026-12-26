@@ -121,8 +121,16 @@ class Model {
     // in watch-compass mode; null otherwise or without a reading.
     var watchHeading as Number or Null = null;
 
-    // Night mode: the whole app in dim red.
+    // Night mode: NIGHT_OFF, NIGHT_ON or NIGHT_AUTO.
+    const NIGHT_OFF as Number = 0;
+    const NIGHT_ON as Number = 1;
+    const NIGHT_AUTO as Number = 2;
+    var nightMode as Number = 0;
+    // The whole app is in dim red now.
     var night as Boolean = false;
+    // System.getTimer() when Auto last looked whether it is dark.
+    const NIGHT_EVERY_MS as Number = 60000;
+    private var _nightAt as Number or Null = null;
 
     // The demo's model (DemoTrip): made-up values. Every page says so, and nothing in it is remembered.
     var demo as Boolean = false;
@@ -144,14 +152,36 @@ class Model {
     function loadSettings() as Void {
         var mode = Application.Properties.getValue("compassRing");
         ringMode = (mode instanceof Number && mode >= RING_OFF && mode <= RING_WATCH) ? mode : RING_OFF;
-        var nightSetting = Application.Properties.getValue("nightMode");
-        night = (nightSetting instanceof Boolean) && nightSetting;
+        // Up to 0.1.1 it was only on or off. On is moved over once.
+        var before = Application.Properties.getValue("nightMode");
+        if ((before instanceof Boolean) && before) {
+            Application.Properties.setValue("night", NIGHT_ON);
+            Application.Properties.setValue("nightMode", false);
+        }
+        var chosen = Application.Properties.getValue("night");
+        nightMode = (chosen instanceof Number && chosen >= NIGHT_OFF && chosen <= NIGHT_AUTO) ? chosen : NIGHT_OFF;
+        updateNight();
     }
 
-    function setNight(on as Boolean) as Void {
-        night = on;
+    function setNightMode(mode as Number) as Void {
+        nightMode = mode;
         if (!demo) {
-            Application.Properties.setValue("nightMode", on);
+            Application.Properties.setValue("night", mode);
+        }
+        updateNight();
+    }
+
+    // Now, when the choice has changed. Auto has the day's colours until the watch knows where it is.
+    function updateNight() as Void {
+        _nightAt = System.getTimer();
+        night = nightMode == NIGHT_ON || (nightMode == NIGHT_AUTO && Night.isDark() == true);
+    }
+
+    // Once a second: Auto looks again each minute.
+    function tickNight() as Void {
+        var at = _nightAt;
+        if (nightMode == NIGHT_AUTO && (at == null || System.getTimer() - at >= NIGHT_EVERY_MS)) {
+            updateNight();
         }
     }
 

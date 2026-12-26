@@ -47,6 +47,7 @@ Updates and the phone link find the watch app by this id. Never change it.
 | `source/PageView.mc` | Draws the pages (one value, two values, one large and two small, wind dial, course and its route map, anchor) and the states. |
 | `source/DemoTrip.mc` | The demo: five minutes of made-up sailing, worked out from the time, in a model of its own. |
 | `source/SailRecorder.mc` | Records a sail as a Garmin activity, with the boat values the plugin sends for it. |
+| `source/Night.mc` | Whether it is dark, for night mode's Auto: where the watch is, and how high the sun is. |
 | `source/PageDelegate.mc` | Swipe up or down between pages; a tap on the course page shows its route map, and a tap on a value its history. The menus, also those for recording. |
 | `test/ProtocolTest.mc` | Unit tests, using the example messages from the brief (the course page's too). |
 | `test/CompatibilityTest.mc` | Reads what the first release sends, and what a newer sender may add. |
@@ -54,8 +55,9 @@ Updates and the phone link find the watch app by this id. Never change it.
 | `test/HistoryTest.mc` | The history request and answer, and opening, changing and closing the graph. |
 | `test/DemoTest.mc` | The demo's values stay reasonable, and nothing in it is saved. |
 | `test/RecordingTest.mc` | The values for a recording, when the watch asks for them, and the summary with its track. |
+| `test/NightTest.mc` | The sun's height against known values, the three choices, and the setting from before Auto. |
 | `test/FramingTest.mc` | Framing and boat choice, with the plugin's own bytes. |
-| `resources/properties/`, `resources/settings/` | The "Boat" and "Compass ring" settings, changed in the Garmin Connect app. |
+| `resources/properties/`, `resources/settings/` | The "Boat", "Compass ring" and "Night mode" settings, changed in the Garmin Connect app. |
 | `resources/fitcontributions.xml` | What Garmin Connect calls the boat values in a recording, and their units. |
 | `resources/` | Strings. |
 | `devices/` | For each watch, the model it sends in the hello. |
@@ -270,9 +272,15 @@ phone link (the first hello goes out a second after start). Click OK.
 
 **Night mode**
 
-- The whole app in reds, with a muted green to starboard: on in the Garmin Connect app (the app's settings) or in the watch's menu (touch
-  and hold the screen). The watches don't tell apps when their own night mode is on, so it is a switch of
-  its own.
+- The whole app in reds, with a muted green to starboard: Off, On or Auto, in the Garmin Connect app (the app's settings) or in
+  the watch's menu (touch and hold the screen). Garmin doesn't tell apps on these watches when the watch's own night mode is on.
+- Auto is red while the sun is more than 6° below the horizon, the end of civil twilight. Sunset is too early: in Stockholm at
+  midsummer it is light for an hour and a half after it. Where it never gets that dark, it never turns red. The watch looks once
+  a minute, and changes without a buzz.
+- For Auto the watch only needs to know roughly where it is, and doesn't start the GPS for it. It takes the last position it
+  had, else the place its weather is for, else the one it used last. Without any of them it keeps the day's colours, and the
+  menu says "Needs a GPS position". Recording a sail gives it one.
+- Up to version 0.1.1 it was only on or off. On stays on after an update.
 
 **The strip at the bottom**
 
@@ -331,5 +339,6 @@ watch.
 
 ## Open items
 
+- Try Auto night mode on a real watch: that it knows a position without a recording.
 - Try the redrawn always-on screen on a real vívoactive 6.
 - Alarms come in a later version.

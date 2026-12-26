@@ -175,7 +175,7 @@ class PageDelegate extends WatchUi.BehaviorDelegate {
                 WatchUi.loadResource(Rez.Strings.DemoHint) as String, :demo, null));
         }
         menu.addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.RingSettingTitle) as String, ringName(_model.ringMode), :ring, null));
-        menu.addItem(new WatchUi.ToggleMenuItem(WatchUi.loadResource(Rez.Strings.NightMode) as String, null, :night, _model.night, null));
+        menu.addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.NightMode) as String, nightName(_model.nightMode), :night, null));
         // At once: the view under it is told later, and the demo may end in between.
         _model.covered = true;
         WatchUi.pushView(menu, new MainMenuDelegate(_model), WatchUi.SLIDE_UP);
@@ -203,6 +203,11 @@ module Taps {
 
 function ringName(mode as Number) as String {
     var names = [Rez.Strings.RingOff, Rez.Strings.RingNorthUp, Rez.Strings.RingWatchCompass];
+    return WatchUi.loadResource(names[mode]) as String;
+}
+
+function nightName(mode as Number) as String {
+    var names = [Rez.Strings.NightOff, Rez.Strings.NightOn, Rez.Strings.NightAuto];
     return WatchUi.loadResource(names[mode]) as String;
 }
 
@@ -240,8 +245,15 @@ class MainMenuDelegate extends WatchUi.Menu2InputDelegate {
             return;
         }
         if (item.getId() == :night) {
-            _model.setNight((item as WatchUi.ToggleMenuItem).isEnabled());
-            WatchUi.requestUpdate();
+            var nights = new WatchUi.Menu2({
+                :title => WatchUi.loadResource(Rez.Strings.NightMode) as String,
+                :focus => _model.nightMode
+            });
+            nights.addItem(new WatchUi.MenuItem(nightName(_model.NIGHT_OFF), null, _model.NIGHT_OFF, null));
+            nights.addItem(new WatchUi.MenuItem(nightName(_model.NIGHT_ON), null, _model.NIGHT_ON, null));
+            var hint = Night.position() == null ? Rez.Strings.NightNoPosition : Rez.Strings.NightAutoHint;
+            nights.addItem(new WatchUi.MenuItem(nightName(_model.NIGHT_AUTO), WatchUi.loadResource(hint) as String, _model.NIGHT_AUTO, null));
+            WatchUi.pushView(nights, new NightMenuDelegate(_model, item), WatchUi.SLIDE_LEFT);
             return;
         }
         var menu = new WatchUi.Menu2({
@@ -271,6 +283,25 @@ class RingMenuDelegate extends WatchUi.Menu2InputDelegate {
         _model.setRingMode(mode);
         _parentItem.setSubLabel(ringName(mode));
         (Application.getApp() as SkerryWatchApp).ringModeChanged();
+        WatchUi.popView(WatchUi.SLIDE_RIGHT);
+    }
+}
+
+class NightMenuDelegate extends WatchUi.Menu2InputDelegate {
+
+    private var _model as Model;
+    private var _parentItem as WatchUi.MenuItem;
+
+    function initialize(model as Model, parentItem as WatchUi.MenuItem) {
+        Menu2InputDelegate.initialize();
+        _model = model;
+        _parentItem = parentItem;
+    }
+
+    function onSelect(item as WatchUi.MenuItem) as Void {
+        var mode = item.getId() as Number;
+        _model.setNightMode(mode);
+        _parentItem.setSubLabel(nightName(mode));
         WatchUi.popView(WatchUi.SLIDE_RIGHT);
     }
 }

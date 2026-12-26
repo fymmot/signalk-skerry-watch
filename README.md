@@ -66,7 +66,7 @@ helps when you look for a good place for the server or its Bluetooth adapter.
 
 ![The web app's Connection tab: a vívoactive 4S is connected, with a good connection for the last 10 minutes.](docs/connection.png)
 
-You turn the compass ring and night mode on and off on the watch itself. The Bluetooth adapter and a few other things are
+You choose the compass ring and night mode on the watch itself. The Bluetooth adapter and a few other things are
 in the plugin's own settings (see Settings below).
 
 ## What you need
@@ -145,12 +145,12 @@ compass ring and night mode:
 - **Compass ring:** A ring that shows your heading, on the pages with values. Choose **Watch compass** if you want it to
   turn with you. Other vessels then show as dots in the direction where you find them: hollow for nearby, and orange or
   red for a collision warning.
-- **Night mode:** Everything in dim red, to protect your night vision.
+- **Night mode:** Everything in dim red, to protect your night vision. Choose **Auto** to have it only when it's dark.
 - **Record sail:** Records your sail as a Garmin activity, with your track and heart rate from the watch and the speed
   through water, wind and depth from the boat. Then you see its track, distance and time, and
   the wind and depth when you swipe.
 
-Touch and hold the screen to start or stop a recording, or to turn the compass ring or night mode on and off.
+Touch and hold the screen to start or stop a recording, or to change the compass ring or night mode.
 
 If your watch has no touch screen, change page with the up and down buttons. Press the upper right button instead of
 tapping, and hold the up button instead of holding the screen.

@@ -9,7 +9,11 @@
             <listEntry value="2">@Strings.RingWatchCompass</listEntry>
         </settingConfig>
     </setting>
-    <setting propertyKey="@Properties.nightMode" title="@Strings.NightMode">
-        <settingConfig type="boolean" />
+    <setting propertyKey="@Properties.night" title="@Strings.NightMode">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.NightOff</listEntry>
+            <listEntry value="1">@Strings.NightOn</listEntry>
+            <listEntry value="2">@Strings.NightAuto</listEntry>
+        </settingConfig>
     </setting>
 </settings>
